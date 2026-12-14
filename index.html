@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap">
 <style>
-:root{--bg:#e9eff3;--panel:#f8fbfd;--ink:#14232e;--mute:#53687a;--line:#c3d1dc;--accent:#2457ff;--led:#ff9d00;--ok:#16a34a;--term:#14232e;--termfg:#d6ecff;
+:root{--bg:#e3f0ff;--panel:#f5faff;--ink:#0b2545;--mute:#3d5a80;--line:#a9c6e8;--accent:#0057e7;--led:#00a6fb;--ok:#0077ff;--term:#0b2545;--termfg:#d6ecff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a22;--panel:#16252f;--ink:#e6f1f8;--mute:#93a9b8;--line:#2a3f4d;--accent:#6c93ff;--term:#0a1217;--termfg:#cfe8ff}}
-:root[data-theme="dark"]{--bg:#0f1a22;--panel:#16252f;--ink:#e6f1f8;--mute:#93a9b8;--line:#2a3f4d;--accent:#6c93ff;--term:#0a1217;--termfg:#cfe8ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04101f;--panel:#0a1e38;--ink:#eaf4ff;--mute:#9db8d9;--line:#1d3a5f;--accent:#4da3ff;--term:#020b18;--termfg:#cfe6ff}}
+:root[data-theme="dark"]{--bg:#04101f;--panel:#0a1e38;--ink:#eaf4ff;--mute:#9db8d9;--line:#1d3a5f;--accent:#4da3ff;--term:#020b18;--termfg:#cfe6ff}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7;overflow-x:hidden;transition:background .4s,color .4s}
@@ -49,7 +49,7 @@ h1 span:hover{color:var(--accent);transform:translateY(-8px) scale(1.15)}
 .unit:nth-child(2) .leds b{animation-duration:.7s}.unit:nth-child(3) .leds b{animation-duration:1.9s}.unit:nth-child(4) .leds b{animation-duration:.45s}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
 .term{background:var(--term);color:var(--termfg);border-radius:14px;padding:16px 18px;font:14px/1.8 ui-monospace,Menlo,Consolas,monospace;height:260px;overflow-y:auto;margin:8px 0 56px;box-shadow:0 14px 0 -8px var(--line)}
-.term .p{color:#7fb0ff}.term .ok{color:#6ee7a0}.term .w{color:#ffcf6e}
+.term .p{color:#7cc4ff}.term .ok{color:#38bdf8}.term .w{color:#93c5fd}
 .term .row{white-space:pre-wrap;word-break:break-all}
 .inp{display:flex;gap:8px;align-items:center}
 .inp input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:inherit;font:inherit;caret-color:var(--termfg)}
@@ -89,7 +89,7 @@ footer{color:var(--mute);font-size:.85rem;text-align:center}
 .boot{position:fixed;inset:0;z-index:50;background:var(--term);color:var(--termfg);font:15px/1.9 ui-monospace,Menlo,Consolas,monospace;display:flex;flex-direction:column;justify-content:center;padding:0 12vw;transition:opacity .6s}
 .boot.out{opacity:0;pointer-events:none}
 .boot .pb{height:6px;background:rgba(255,255,255,.12);border-radius:3px;margin:18px 0 10px;overflow:hidden}
-.boot .pb i{display:block;height:100%;width:0;background:#6ee7a0;transition:width 2.3s cubic-bezier(.3,.7,.3,1)}
+.boot .pb i{display:block;height:100%;width:0;background:#38bdf8;transition:width 2.3s cubic-bezier(.3,.7,.3,1)}
 .boot small{opacity:.5}
 .dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -245,7 +245,7 @@ function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.set
 size();addEventListener('resize',size);
 function draw(){
   cx.clearRect(0,0,W,H);
-  var col=getComputedStyle(R).getPropertyValue('--accent').trim()||'#2457ff';
+  var col=getComputedStyle(R).getPropertyValue('--accent').trim()||'#0057e7';
   cx.fillStyle=col;cx.strokeStyle=col;
   for(var i=0;i<P.length;i++){var a=P[i];
     a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
@@ -285,7 +285,7 @@ if(reduce){cmds.help()}else{
 inp.addEventListener('focus',function(){di=99});
 /* 点击火花 */
 var fx=D.createElement('canvas');fx.setAttribute('aria-hidden','true');fx.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30';D.body.appendChild(fx);
-var fc=fx.getContext('2d'),SP=[],fr=0,cols=['#ff9d00','#2457ff','#16a34a','#ff4d6d'];
+var fc=fx.getContext('2d'),SP=[],fr=0,cols=['#00a6fb','#0057e7','#0077ff','#2563eb'];
 function fsize(){fx.width=innerWidth*dpr;fx.height=innerHeight*dpr;fc.setTransform(dpr,0,0,dpr,0,0)}
 fsize();addEventListener('resize',fsize);
 function burst(x,y,n){if(reduce)return;for(var i=0;i<n;i++){var a=Math.random()*6.28,s=2+Math.random()*4;SP.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,l:1,c:cols[i%4]})}if(!fr)fr=requestAnimationFrame(fxl)}
