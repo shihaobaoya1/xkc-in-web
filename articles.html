@@ -162,6 +162,11 @@ h1{
 .body{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
 .body p{margin:0 0 14px}
 .body p:last-child{margin-bottom:0}
+.body figure{margin:20px auto;text-align:center}
+.body figure img{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(2,64,160,.18)}
+.body figure.wide img{max-width:560px}
+.body figcaption{color:var(--mute);font-size:.9rem;font-weight:700;margin-top:10px}
+.body a{color:var(--accent);font-weight:800;overflow-wrap:anywhere}
 a:focus-visible,summary:focus-visible,button:focus-visible{
   outline:3px solid var(--accent2);
   outline-offset:3px;
@@ -210,28 +215,30 @@ footer{
 
   <details class="post" open>
     <summary>
-      <span class="title">歡迎來到我的網站</span>
+      <span class="title">Meta 全球大當機，我還以為是我家網路壞了</span>
       <span class="meta">2026-12-14</span>
-      <span class="summary">你好，我是小可辰，簡稱 xkc。這個網站是我的個人主頁，之後我會在這裡分享處理電腦問題、搭建網站和運維伺服器的心得。</span>
+      <span class="summary">中午我正讓 Muse 處理一些事情，結果突然就炸了。Facebook、WhatsApp、Instagram、Muse 全系列一起當機，嚇死我了🤣</span>
       <span class="toggle"><span class="more">閱讀全文</span><span class="less">收起</span></span>
     </summary>
     <div class="body">
-      <p>你好，我是小可辰，簡稱 xkc。這個網站是我的個人主頁，之後我會在這裡分享處理電腦問題、搭建網站和運維伺服器的心得。</p>
-      <p>我平常處理的東西包括電腦維修、網站搭建、伺服器運維，還有影片剪輯。遇到有趣的問題、好用的工具，或是踩過的坑，我都會慢慢寫下來，放在這個文章頁裡。</p>
-      <p>如果你也有電腦或網站方面的問題，歡迎透過首頁的聯絡方式找我友好交流。謝謝你來逛我的網站！</p>
-    </div>
-  </details>
-
-  <details class="post">
-    <summary>
-      <span class="title">文章頁上線了</span>
-      <span class="meta">2026-12-14</span>
-      <span class="summary">網站新增了一個獨立的文章頁，以後的文章都會集中放在這裡，首頁也有連結可以過來。</span>
-      <span class="toggle"><span class="more">閱讀全文</span><span class="less">收起</span></span>
-    </summary>
-    <div class="body">
-      <p>網站新增了一個獨立的文章頁，就是你現在看的這一頁。以後的新文章都會集中放在這裡，首頁也有「📝 文章」連結可以點過來。</p>
-      <p>每篇文章都是一張卡片，點一下就能展開看全文，再點一次收起。之後會陸續更新，敬請期待。</p>
+      <p>Wtf？今天中午我正讓 Muse 處理一些事情，結果突然就炸了，畫面直接跳出「沒有網路連線」。我第一反應當然是：是不是我家網路又出問題了？</p>
+      <figure>
+        <img src="images/meta-outage-1.svg" alt="Muse App 跳出「沒有網路連線」提示的截圖" loading="lazy">
+        <figcaption>Muse 直接跳出「沒有網路連線」，我還以為是我家網路壞了。</figcaption>
+      </figure>
+      <p>重新整理之後，畫面就卡在載入中的「蓄勢待發」，一直轉、一直等，就是進不去。那種感覺真的很像自己這邊出事，差點就要開始折騰路由器了。</p>
+      <figure class="wide">
+        <img src="images/meta-outage-2.svg" alt="Muse 載入中畫面顯示「蓄勢待發」的截圖" loading="lazy">
+        <figcaption>卡在「蓄勢待發」的載入畫面，怎麼等都進不去。</figcaption>
+      </figure>
+      <p>結果一查才發現，根本不是我家網路的問題——是 Meta 全系列應用全球大當機！Facebook、WhatsApp、Instagram、Threads，連 Muse 都一起無法使用。台灣、香港、新加坡、日本、美國到處都有人回報，當了兩個多小時才陸續恢復，原因到現在還沒公布。</p>
+      <figure>
+        <img src="images/meta-outage-3.svg" alt="Downdetector 顯示 Muse 故障回報的截圖" loading="lazy">
+        <figcaption>Downdetector 上 Muse 的故障回報直接衝上去，全球都在當。</figcaption>
+      </figure>
+      <p>所以說，不要折騰是不是自己家網路問題了，全球都當機了。是算力跟不上還是咋了，我讓它處理一些事情就炸了？？？</p>
+      <p>如果身邊人還有疑問，請轉發這篇。嚇死我了🤣</p>
+      <p>原文出處：<a href="https://x.com/shihaobaoya/status/2132353922098676165?s=19" target="_blank" rel="noopener noreferrer">我在 X 上的貼文（@shihaobaoya）</a></p>
     </div>
   </details>
 
