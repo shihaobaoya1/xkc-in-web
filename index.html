@@ -131,9 +131,6 @@ footer{color:var(--mute);font-size:.88rem;text-align:center;letter-spacing:.3em;
 .langbar .sub{margin:0 auto 20px}
 #langsel{font:inherit;font-weight:800;color:var(--ink);background:var(--panel2);border:2px solid var(--accent);border-radius:999px;padding:12px 22px;cursor:pointer;max-width:100%;box-shadow:0 12px 28px rgba(0,110,255,.25)}
 #langsel:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
-#google_translate_element{display:none}
-.goog-te-banner-frame{display:none!important}
-body{top:0!important}
 @media (max-width:640px){.langbar{padding:26px 22px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 span{opacity:1;transform:none}.js .rv{opacity:1;transform:none}}
 </style>
@@ -149,8 +146,8 @@ body{top:0!important}
       <div class="bub notranslate" id="bub" translate="no">你好！</div>
     </div>
     <h1 id="t" aria-label="是小可辰呀">是小可辰呀</h1>
-    <p class="lead">一个宅在家的14岁初中生，专业处理各类电脑问题、网站以及服务器。欢迎各位友好交流——来自亚洲。</p>
-    <div class="status"><span class="dot"></span>可立即开始工作</div>
+    <p class="lead" data-i18n="lead">一个宅在家的14岁初中生，专业处理各类电脑问题、网站以及服务器。欢迎各位友好交流——来自亚洲。</p>
+    <div class="status"><span class="dot"></span><span data-i18n="status">可立即开始工作</span></div>
   </div>
   <div class="tilt"><div class="rack" id="rack" aria-hidden="true">
     <div class="unit"><i></i><span class="leds"><b></b><b></b><b></b></span></div>
@@ -166,30 +163,30 @@ body{top:0!important}
 </div>
 
 <section class="rv">
-  <h2>我的专业</h2>
-  <p class="sub">我叫小可辰，简称 xkc，是来自亚洲的运维技术师，一天中大部分时间都在线上。把鼠标移到轨道上可以暂停旋转。</p>
+  <h2 data-i18n="skillsH">我的专业</h2>
+  <p class="sub" data-i18n="skillsSub">我叫小可辰，简称 xkc，是来自亚洲的运维技术师，一天中大部分时间都在线上。把鼠标移到轨道上可以暂停旋转。</p>
   <div class="orbit">
     <div class="core">xkc</div>
     <div class="ring">
-      <b style="--a:0deg"><span>电脑维修</span></b>
-      <b style="--a:90deg"><span>网站搭建</span></b>
-      <b style="--a:180deg"><span>运维技术</span></b>
-      <b style="--a:270deg"><span>影片剪辑</span></b>
+      <b style="--a:0deg"><span data-i18n="orbit1">电脑维修</span></b>
+      <b style="--a:90deg"><span data-i18n="orbit2">网站搭建</span></b>
+      <b style="--a:180deg"><span data-i18n="orbit3">运维技术</span></b>
+      <b style="--a:270deg"><span data-i18n="orbit4">影片剪辑</span></b>
     </div>
   </div>
 </section>
 
 <section class="rv">
-  <h2>我怎么工作</h2>
-  <p class="sub">你的需求从这里进来，经过我，变成可以用的网站、服务器和影片。</p>
+  <h2 data-i18n="workH">我怎么工作</h2>
+  <p class="sub" data-i18n="workSub">你的需求从这里进来，经过我，变成可以用的网站、服务器和影片。</p>
   <svg class="net" viewBox="0 0 600 230" role="img" aria-label="访客请求经过 xkc 分发到网站、服务器、影片的示意图">
     <path id="p0" class="e" d="M80 115H290"/>
     <path id="p1" class="e" d="M310 115C400 115 430 45 510 45"/>
     <path id="p2" class="e" d="M310 115H510"/>
     <path id="p3" class="e" d="M310 115C400 115 430 185 510 185"/>
     <g class="n"><circle cx="60" cy="115" r="26"/><circle cx="300" cy="115" r="32" style="fill:var(--accent)"/><circle cx="530" cy="45" r="26"/><circle cx="530" cy="115" r="26"/><circle cx="530" cy="185" r="26"/></g>
-    <text x="60" y="162">你的需求</text><text x="300" y="168" style="fill:var(--accent)">xkc</text><text x="300" y="120" style="fill:#fff">xkc</text>
-    <text x="530" y="49">网站</text><text x="530" y="119">服务器</text><text x="530" y="189">影片</text>
+    <text x="60" y="162" data-i18n="netReq">你的需求</text><text x="300" y="168" style="fill:var(--accent)">xkc</text><text x="300" y="120" style="fill:#fff">xkc</text>
+    <text x="530" y="49" data-i18n="netSite">网站</text><text x="530" y="119" data-i18n="netServer">服务器</text><text x="530" y="189" data-i18n="netVideo">影片</text>
     <g class="k">
       <circle r="5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p0"/></animateMotion></circle>
       <circle r="5"><animateMotion dur="1.8s" begin="1.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
@@ -200,25 +197,25 @@ body{top:0!important}
 </section>
 
 <section class="rv">
-  <h2>服务器状态</h2>
+  <h2 data-i18n="serverH">服务器状态</h2>
   <div class="dash" id="dash"></div>
 </section>
 
 <section class="rv">
-  <h2>清除 Bug 小游戏</h2>
-  <p class="sub">运维的日常：Bug 来了就拍掉。20 秒内，看你能清除多少个。</p>
-  <div class="hud"><span>得分 <b id="sc">0</b></span><span>剩余 <b id="tm">20</b> 秒</span><span>最高 <b id="bs">0</b></span><button class="btn" id="go">开始</button></div>
-  <div class="arena" id="arena"><div class="msg" id="msg">点击「开始」，把爬出来的 Bug 拍掉</div></div>
+  <h2 data-i18n="gameH">清除 Bug 小游戏</h2>
+  <p class="sub" data-i18n="gameSub">运维的日常：Bug 来了就拍掉。20 秒内，看你能清除多少个。</p>
+  <div class="hud"><span><span data-i18n="score">得分</span> <b id="sc">0</b></span><span><span data-i18n="remain">剩余</span> <b id="tm">20</b> <span data-i18n="sec">秒</span></span><span><span data-i18n="best">最高</span> <b id="bs">0</b></span><button class="btn" id="go" data-i18n="start">开始</button></div>
+  <div class="arena" id="arena"><div class="msg" id="msg" data-i18n="msgReady">点击「开始」，把爬出来的 Bug 拍掉</div></div>
 </section>
 
 <section class="rv">
-  <h2>我的不专业</h2>
-  <p class="sub">我不擅长玩各种游戏，例如：荒野乱斗、我的世界、PUBG……</p>
+  <h2 data-i18n="weakH">我的不专业</h2>
+  <p class="sub" data-i18n="weakSub">我不擅长玩各种游戏，例如：荒野乱斗、我的世界、PUBG……</p>
 </section>
 
 <section class="rv">
-  <h2>怎么联系我？</h2>
-  <p class="sub">既然你正在看这个页面，那么你可能已经知道了，请看下面：</p>
+  <h2 data-i18n="contactH">怎么联系我？</h2>
+  <p class="sub" data-i18n="contactSub">既然你正在看这个页面，那么你可能已经知道了，请看下面：</p>
   <div class="links" id="links">
     <a href="https://www.youtube.com/@kcaipcgs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>YouTube</a>
     <a href="https://x.com/shihaobaoya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2.5h3.1l-6.8 7.7 8 10.6h-6.3l-4.9-6.4-5.6 6.4H2.6l7.3-8.3L2.2 2.5h6.4l4.4 5.9zm-1.1 16.4h1.7L7.3 4.3H5.5z"/></svg>X</a>
@@ -227,10 +224,9 @@ body{top:0!important}
   </div>
 </section>
 <div class="langbar rv">
-  <h2>語言選擇</h2>
-  <p class="sub">選擇你熟悉的語言，整個網站會自動翻譯，共 120 種語言。</p>
+  <h2 data-i18n="langH">語言選擇</h2>
+  <p class="sub" data-i18n="langSub">選擇你熟悉的語言。</p>
   <select id="langsel" class="notranslate" translate="no" aria-label="選擇語言"></select>
-  <div id="google_translate_element" aria-hidden="true"></div>
 </div>
 <footer>xkc in web</footer>
 </main>
@@ -238,6 +234,35 @@ body{top:0!important}
 (function(){
 var D=document,R=D.documentElement;R.classList.add('js');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 手寫多語言：繁中（預設）/ 簡中 / 英 / 日 / 韓 / 法 / 德 / 西 */
+var LANGS=[['zh-TW','繁體中文'],['zh-CN','简体中文'],['en','English'],['ja','日本語'],['ko','한국어'],['fr','Français'],['de','Deutsch'],['es','Español']];
+var I18N={
+'zh-TW':{title:'是小可辰呀 · xkc in web',lead:'一個宅在家的 14 歲初中生，專業處理各類電腦問題、網站以及伺服器。歡迎各位友好交流——來自亞洲。',status:'可立即開始工作',skillsH:'我的專業',skillsSub:'我叫小可辰，簡稱 xkc，是來自亞洲的運維技術師，一天中大部分時間都線上。把滑鼠移到軌道上可以暫停旋轉。',orbit1:'電腦維修',orbit2:'網站搭建',orbit3:'運維技術',orbit4:'影片剪輯',workH:'我怎麼工作',workSub:'你的需求從這裡進來，經過我，變成可以用的網站、伺服器和影片。',netReq:'你的需求',netSite:'網站',netServer:'伺服器',netVideo:'影片',serverH:'伺服器狀態',cpu:'CPU 使用率',mem:'記憶體',lat:'延遲',gameH:'清除 Bug 小遊戲',gameSub:'運維的日常：Bug 來了就拍掉。20 秒內，看你能清除多少個。',score:'得分',remain:'剩餘',sec:'秒',best:'最高',start:'開始',playing:'進行中',again:'再來一次',msgReady:'點擊「開始」，把爬出來的 Bug 拍掉',gameOver:'時間到！你清除了 ',gameOver2:' 個 Bug。',weakH:'我的不專業',weakSub:'我不擅長玩各種遊戲，例如：荒野亂鬥、我的世界、PUBG……',contactH:'怎麼聯絡我？',contactSub:'既然你正在看這個頁面，那麼你可能已經知道了，請看下面：',langH:'語言選擇',langSub:'選擇你熟悉的語言。',termPh:'試試輸入 help',boot1:'xkc.sys 啟動中…',boot2:'載入頭像…',boot3:'檢查伺服器…',boot4:'連接成功，歡迎光臨',bootSkip:'點擊任意處跳過',cmdHelp:'可用指令：about  skills  contact  ping  theme  clear',cmdAbout:'小可辰 xkc，來自亞洲的運維技術師。一天中大部分時間都線上。',cmdSkills:'電腦維修 / 網站搭建 / 運維技術 / 影片剪輯',cmdContact:'YouTube、X、Discord、Telegram，按鈕在頁面下方。',cmdTheme:'主題已切換',cmdSudo:'權限不足：你不是 xkc。',cmdUnknown:'找不到指令：',cmdUnknown2:'，輸入 help 查看列表'},
+'zh-CN':{title:'是小可辰呀 · xkc in web',lead:'一个宅在家的14岁初中生，专业处理各类电脑问题、网站以及服务器。欢迎各位友好交流——来自亚洲。',status:'可立即开始工作',skillsH:'我的专业',skillsSub:'我叫小可辰，简称 xkc，是来自亚洲的运维技术师，一天中大部分时间都在线上。把鼠标移到轨道上可以暂停旋转。',orbit1:'电脑维修',orbit2:'网站搭建',orbit3:'运维技术',orbit4:'影片剪辑',workH:'我怎么工作',workSub:'你的需求从这里进来，经过我，变成可以用的网站、服务器和影片。',netReq:'你的需求',netSite:'网站',netServer:'服务器',netVideo:'影片',serverH:'服务器状态',cpu:'CPU 使用率',mem:'内存',lat:'延迟',gameH:'清除 Bug 小游戏',gameSub:'运维的日常：Bug 来了就拍掉。20 秒内，看你能清除多少个。',score:'得分',remain:'剩余',sec:'秒',best:'最高',start:'开始',playing:'进行中',again:'再来一次',msgReady:'点击「开始」，把爬出来的 Bug 拍掉',gameOver:'时间到！你清除了 ',gameOver2:' 个 Bug。',weakH:'我的不专业',weakSub:'我不擅长玩各种游戏，例如：荒野乱斗、我的世界、PUBG……',contactH:'怎么联系我？',contactSub:'既然你正在看这个页面，那么你可能已经知道了，请看下面：',langH:'语言选择',langSub:'选择你熟悉的语言。',termPh:'试试输入 help',boot1:'xkc.sys 启动中…',boot2:'载入头像…',boot3:'检查服务器…',boot4:'连接成功，欢迎光临',bootSkip:'点击任意处跳过',cmdHelp:'可用指令：about  skills  contact  ping  theme  clear',cmdAbout:'小可辰 xkc，来自亚洲的运维技术师。一天中大部分时间都在线上。',cmdSkills:'电脑部分业务维修 / 网站搭建 / 运维技术 / 影片剪辑',cmdContact:'YouTube、X、Discord、Telegram，按钮在页面下方。',cmdTheme:'主题已切换',cmdSudo:'权限不足：你不是 xkc。',cmdUnknown:'找不到指令：',cmdUnknown2:'，输入 help 查看列表'},
+en:{title:'Xiao Kechen · xkc in web',lead:'A 14-year-old middle schooler who stays home and fixes computers, builds websites and runs servers. Friendly chats welcome — from Asia.',status:'Available to start now',skillsH:'What I do best',skillsSub:"I'm Xiao Kechen, xkc for short, a systems engineer from Asia. I'm online most of the day. Hover over the orbit to pause it.",orbit1:'PC Repair',orbit2:'Websites',orbit3:'Sysadmin',orbit4:'Video Editing',workH:'How I work',workSub:'Your request comes in, passes through me, and turns into a working website, server or video.',netReq:'Your request',netSite:'Website',netServer:'Server',netVideo:'Video',serverH:'Server status',cpu:'CPU usage',mem:'Memory',lat:'Latency',gameH:'Bug Squash game',gameSub:'Daily life in ops: a bug shows up, you squash it. How many can you clear in 20 seconds?',score:'Score',remain:'Time left',sec:'s',best:'Best',start:'Start',playing:'Playing',again:'Play again',msgReady:'Press Start and squash the bugs that crawl out',gameOver:"Time's up! You squashed ",gameOver2:' bugs.',weakH:"What I'm bad at",weakSub:"I'm not good at games, for example: Brawl Stars, Minecraft, PUBG…",contactH:'How to reach me',contactSub:"Since you're looking at this page, you probably already know. See below:",langH:'Language',langSub:'Choose the language you are comfortable with.',termPh:'Try typing help',boot1:'Booting xkc.sys…',boot2:'Loading avatar…',boot3:'Checking servers…',boot4:'Connected. Welcome!',bootSkip:'Click anywhere to skip',cmdHelp:'Commands: about  skills  contact  ping  theme  clear',cmdAbout:'Xiao Kechen (xkc), systems engineer from Asia. Online most of the day.',cmdSkills:'PC repair / Websites / Sysadmin / Video editing',cmdContact:'YouTube, X, Discord, Telegram — buttons are below.',cmdTheme:'Theme switched',cmdSudo:'Permission denied: you are not xkc.',cmdUnknown:'Command not found: ',cmdUnknown2:'. Type help for the list.'},
+ja:{title:'小可辰 · xkc in web',lead:'家にいる14歳の中学生。パソコンのトラブル、ウェブサイト、サーバーを専門に扱います。気軽に交流しましょう——アジアから。',status:'すぐに作業できます',skillsH:'得意なこと',skillsSub:'小可辰、略して xkc。アジア出身の運用エンジニアです。一日の大半はオンライン。軌道にマウスを乗せると回転が止まります。',orbit1:'パソコン修理',orbit2:'サイト構築',orbit3:'運用技術',orbit4:'動画編集',workH:'仕事の流れ',workSub:'あなたの依頼がここに入り、私を通って、使えるウェブサイト・サーバー・動画になります。',netReq:'あなたの依頼',netSite:'サイト',netServer:'サーバー',netVideo:'動画',serverH:'サーバー状態',cpu:'CPU 使用率',mem:'メモリ',lat:'遅延',gameH:'Bug 退治ゲーム',gameSub:'運用の日常：Bug が来たら叩く。20秒で何匹退治できる？',score:'スコア',remain:'残り',sec:'秒',best:'最高',start:'スタート',playing:'プレイ中',again:'もう一度',msgReady:'「スタート」を押して、出てくる Bug を叩こう',gameOver:'時間切れ！退治した Bug は ',gameOver2:' 匹。',weakH:'苦手なこと',weakSub:'ゲームは苦手です。例えば：ブロスタ、マイクラ、PUBG……',contactH:'連絡方法',contactSub:'このページを見ているなら、もう知っているかも。下を見てね：',langH:'言語',langSub:'使いやすい言語を選んでください。',termPh:'help と入力してみて',boot1:'xkc.sys 起動中…',boot2:'アバター読込中…',boot3:'サーバー確認中…',boot4:'接続成功、ようこそ',bootSkip:'クリックでスキップ',cmdHelp:'コマンド：about  skills  contact  ping  theme  clear',cmdAbout:'小可辰 xkc、アジア出身の運用エンジニア。一日の大半はオンライン。',cmdSkills:'パソコン修理 / サイト構築 / 運用技術 / 動画編集',cmdContact:'YouTube、X、Discord、Telegram。ボタンは下にあります。',cmdTheme:'テーマを切り替えました',cmdSudo:'権限不足：あなたは xkc ではありません。',cmdUnknown:'コマンドが見つかりません：',cmdUnknown2:'。help で一覧を表示。'},
+ko:{title:'샤오커천 · xkc in web',lead:'집에 있는 14살 중학생. 컴퓨터 문제, 웹사이트, 서버를 전문으로 다룹니다. 편하게 교류해요——아시아에서.',status:'바로 작업 가능',skillsH:'내 전문 분야',skillsSub:'샤오커천, 줄여서 xkc. 아시아 출신 운영 엔지니어입니다. 하루 대부분 온라인이에요. 궤도에 마우스를 올리면 회전이 멈춥니다.',orbit1:'컴퓨터 수리',orbit2:'웹사이트 제작',orbit3:'운영 기술',orbit4:'영상 편집',workH:'작업 방식',workSub:'당신의 요청이 여기로 들어와 저를 거쳐 쓸 수 있는 웹사이트, 서버, 영상이 됩니다.',netReq:'당신의 요청',netSite:'웹사이트',netServer:'서버',netVideo:'영상',serverH:'서버 상태',cpu:'CPU 사용률',mem:'메모리',lat:'지연 시간',gameH:'버그 잡기 게임',gameSub:'운영의 일상: 버그가 오면 잡는다. 20초 안에 몇 마리나 잡을 수 있을까?',score:'점수',remain:'남은 시간',sec:'초',best:'최고',start:'시작',playing:'진행 중',again:'다시 하기',msgReady:'「시작」을 눌러 기어 나오는 버그를 잡으세요',gameOver:'시간 종료! 잡은 버그는 ',gameOver2:'마리입니다.',weakH:'내가 못하는 것',weakSub:'게임은 잘 못해요. 예를 들면 브롤스타즈, 마인크래프트, PUBG……',contactH:'연락 방법',contactSub:'이 페이지를 보고 있다면 이미 알고 있을 거예요. 아래를 보세요:',langH:'언어',langSub:'편한 언어를 선택하세요.',termPh:'help 를 입력해 보세요',boot1:'xkc.sys 시작 중…',boot2:'아바타 불러오는 중…',boot3:'서버 확인 중…',boot4:'연결 성공, 환영합니다',bootSkip:'아무 곳이나 클릭해 건너뛰기',cmdHelp:'명령어: about  skills  contact  ping  theme  clear',cmdAbout:'샤오커천 xkc, 아시아 출신 운영 엔지니어. 하루 대부분 온라인.',cmdSkills:'컴퓨터 수리 / 웹사이트 제작 / 운영 기술 / 영상 편집',cmdContact:'YouTube, X, Discord, Telegram. 버튼은 아래에 있어요.',cmdTheme:'테마가 바뀌었습니다',cmdSudo:'권한 부족: 당신은 xkc가 아닙니다.',cmdUnknown:'명령어를 찾을 수 없습니다: ',cmdUnknown2:'. help 를 입력해 목록 보기.'},
+fr:{title:'Xiao Kechen · xkc in web',lead:'Collégien de 14 ans à la maison, spécialiste des problèmes d’ordinateur, des sites web et des serveurs. Échanges amicaux bienvenus — depuis l’Asie.',status:'Disponible dès maintenant',skillsH:'Mes spécialités',skillsSub:'Je suis Xiao Kechen, xkc en abrégé, ingénieur systèmes venu d’Asie. En ligne la plupart de la journée. Survolez l’orbite pour la mettre en pause.',orbit1:'Réparation PC',orbit2:'Sites web',orbit3:'Administration',orbit4:'Montage vidéo',workH:'Comment je travaille',workSub:'Votre demande entre ici, passe par moi, et devient un site, un serveur ou une vidéo qui fonctionne.',netReq:'Votre demande',netSite:'Site web',netServer:'Serveur',netVideo:'Vidéo',serverH:'État du serveur',cpu:'Utilisation CPU',mem:'Mémoire',lat:'Latence',gameH:'Jeu anti-Bug',gameSub:'Le quotidien des ops : un bug arrive, on l’écrase. Combien en 20 secondes ?',score:'Score',remain:'Temps restant',sec:'s',best:'Record',start:'Commencer',playing:'En cours',again:'Rejouer',msgReady:'Cliquez sur Commencer et écrasez les bugs qui sortent',gameOver:'Temps écoulé ! Bugs écrasés : ',gameOver2:'.',weakH:'Mes points faibles',weakSub:'Je ne suis pas doué aux jeux, par exemple : Brawl Stars, Minecraft, PUBG…',contactH:'Comment me contacter',contactSub:'Si vous regardez cette page, vous savez sans doute déjà. Voir ci-dessous :',langH:'Langue',langSub:'Choisissez la langue qui vous convient.',termPh:'Essayez de taper help',boot1:'Démarrage de xkc.sys…',boot2:'Chargement de l’avatar…',boot3:'Vérification des serveurs…',boot4:'Connecté, bienvenue !',bootSkip:'Cliquez n’importe où pour passer',cmdHelp:'Commandes : about  skills  contact  ping  theme  clear',cmdAbout:'Xiao Kechen (xkc), ingénieur systèmes d’Asie. En ligne la plupart de la journée.',cmdSkills:'Réparation PC / Sites web / Administration / Montage vidéo',cmdContact:'YouTube, X, Discord, Telegram — boutons ci-dessous.',cmdTheme:'Thème changé',cmdSudo:'Permission refusée : vous n’êtes pas xkc.',cmdUnknown:'Commande introuvable : ',cmdUnknown2:'. Tapez help pour la liste.'},
+de:{title:'Xiao Kechen · xkc in web',lead:'Ein 14-jähriger Schüler zu Hause, spezialisiert auf Computerprobleme, Websites und Server. Freundlicher Austausch willkommen — aus Asien.',status:'Sofort einsatzbereit',skillsH:'Meine Stärken',skillsSub:'Ich bin Xiao Kechen, kurz xkc, Systemingenieur aus Asien. Fast den ganzen Tag online. Maus über die Umlaufbahn halten, um sie zu pausieren.',orbit1:'PC-Reparatur',orbit2:'Websites',orbit3:'Sysadmin',orbit4:'Videoschnitt',workH:'So arbeite ich',workSub:'Deine Anfrage kommt hier rein, geht durch mich und wird zu einer funktionierenden Website, einem Server oder Video.',netReq:'Deine Anfrage',netSite:'Website',netServer:'Server',netVideo:'Video',serverH:'Serverstatus',cpu:'CPU-Auslastung',mem:'Speicher',lat:'Latenz',gameH:'Bug-Jagd-Spiel',gameSub:'Ops-Alltag: Bug kommt, Bug wird plattgemacht. Wie viele schaffst du in 20 Sekunden?',score:'Punkte',remain:'Restzeit',sec:'s',best:'Rekord',start:'Start',playing:'Läuft',again:'Nochmal',msgReady:'Auf Start klicken und die Bugs plattmachen',gameOver:'Zeit um! Plattgemachte Bugs: ',gameOver2:'.',weakH:'Meine Schwächen',weakSub:'Spiele kann ich nicht gut, zum Beispiel: Brawl Stars, Minecraft, PUBG…',contactH:'So erreichst du mich',contactSub:'Wenn du diese Seite siehst, weißt du es wahrscheinlich schon. Siehe unten:',langH:'Sprache',langSub:'Wähle die Sprache, mit der du dich wohlfühlst.',termPh:'Tippe mal help ein',boot1:'xkc.sys startet…',boot2:'Avatar wird geladen…',boot3:'Server werden geprüft…',boot4:'Verbunden, willkommen!',bootSkip:'Klicken zum Überspringen',cmdHelp:'Befehle: about  skills  contact  ping  theme  clear',cmdAbout:'Xiao Kechen (xkc), Systemingenieur aus Asien. Fast den ganzen Tag online.',cmdSkills:'PC-Reparatur / Websites / Sysadmin / Videoschnitt',cmdContact:'YouTube, X, Discord, Telegram — Buttons unten.',cmdTheme:'Design gewechselt',cmdSudo:'Zugriff verweigert: Du bist nicht xkc.',cmdUnknown:'Befehl nicht gefunden: ',cmdUnknown2:'. help zeigt die Liste.'},
+es:{title:'Xiao Kechen · xkc in web',lead:'Estudiante de 14 años en casa, especialista en problemas de computadora, sitios web y servidores. Charlas amistosas bienvenidas — desde Asia.',status:'Disponible para empezar ya',skillsH:'Mis especialidades',skillsSub:'Soy Xiao Kechen, xkc para abreviar, ingeniero de sistemas de Asia. En línea casi todo el día. Pasa el ratón sobre la órbita para pausarla.',orbit1:'Reparación de PC',orbit2:'Sitios web',orbit3:'Administración',orbit4:'Edición de video',workH:'Cómo trabajo',workSub:'Tu petición entra aquí, pasa por mí y se convierte en un sitio web, servidor o video que funciona.',netReq:'Tu petición',netSite:'Sitio web',netServer:'Servidor',netVideo:'Video',serverH:'Estado del servidor',cpu:'Uso de CPU',mem:'Memoria',lat:'Latencia',gameH:'Juego anti-Bug',gameSub:'La vida diaria en ops: llega un bug y lo aplastas. ¿Cuántos en 20 segundos?',score:'Puntos',remain:'Tiempo restante',sec:'s',best:'Récord',start:'Empezar',playing:'Jugando',again:'Otra vez',msgReady:'Pulsa Empezar y aplasta los bugs que salgan',gameOver:'¡Tiempo! Bugs aplastados: ',gameOver2:'.',weakH:'Lo que se me da mal',weakSub:'No se me dan bien los juegos, por ejemplo: Brawl Stars, Minecraft, PUBG…',contactH:'Cómo contactarme',contactSub:'Si estás viendo esta página, probablemente ya lo sabes. Mira abajo:',langH:'Idioma',langSub:'Elige el idioma con el que te sientas cómodo.',termPh:'Prueba a escribir help',boot1:'Iniciando xkc.sys…',boot2:'Cargando avatar…',boot3:'Revisando servidores…',boot4:'Conectado, ¡bienvenido!',bootSkip:'Haz clic en cualquier parte para saltar',cmdHelp:'Comandos: about  skills  contact  ping  theme  clear',cmdAbout:'Xiao Kechen (xkc), ingeniero de sistemas de Asia. En línea casi todo el día.',cmdSkills:'Reparación de PC / Sitios web / Administración / Edición de video',cmdContact:'YouTube, X, Discord, Telegram — botones abajo.',cmdTheme:'Tema cambiado',cmdSudo:'Permiso denegado: no eres xkc.',cmdUnknown:'Comando no encontrado: ',cmdUnknown2:'. Escribe help para ver la lista.'}
+};
+var curLang='zh-TW';
+try{curLang=localStorage.getItem('xkc-lang')||'zh-TW'}catch(e){}
+if(!I18N[curLang])curLang='zh-TW';
+function T(k){return (I18N[curLang]&&I18N[curLang][k])||I18N['zh-TW'][k]||k}
+var langsel=D.getElementById('langsel');
+LANGS.forEach(function(L){var o=D.createElement('option');o.value=L[0];o.textContent=L[1];langsel.appendChild(o)});
+langsel.value=curLang;
+function applyLang(code){
+  curLang=I18N[code]?code:'zh-TW';langsel.value=curLang;
+  try{localStorage.setItem('xkc-lang',curLang)}catch(e){}
+  R.setAttribute('lang',curLang==='zh-TW'?'zh-Hant':curLang==='zh-CN'?'zh-Hans':curLang);
+  D.title=T('title');
+  [].forEach.call(D.querySelectorAll('[data-i18n]'),function(el){el.textContent=T(el.getAttribute('data-i18n'))});
+  var inpEl=D.getElementById('in');if(inpEl)inpEl.placeholder=T('termPh');
+  if(typeof refreshDyn==='function')refreshDyn();
+}
+langsel.addEventListener('change',function(){applyLang(langsel.value)});
 /* 标题逐字 */
 var h=D.getElementById('t'),s=h.textContent;h.textContent='';
 [].forEach.call(s,function(c,i){var e=D.createElement('span');e.textContent=c;e.style.animationDelay=(i*0.09)+'s';h.appendChild(e)});
@@ -294,20 +319,20 @@ draw();
 var out=D.getElementById('out'),inp=D.getElementById('in'),term=D.getElementById('term');
 function row(t,c){var d=D.createElement('div');d.className='row '+(c||'');d.textContent=t;out.appendChild(d);term.scrollTop=term.scrollHeight}
 var cmds={
- help:function(){row('可用指令：about  skills  contact  ping  theme  clear','w')},
- about:function(){row('小可辰 xkc，来自亚洲的运维技术师。一天中大部分时间都在线上。','ok')},
- skills:function(){row('电脑部分业务维修 / 网站搭建 / 运维技术 / 影片剪辑','ok')},
- contact:function(){row('YouTube、X、Discord、Telegram，按钮在页面下方。','ok');D.getElementById('links').scrollIntoView({behavior:'smooth',block:'center'})},
+ help:function(){row(T('cmdHelp'),'w')},
+ about:function(){row(T('cmdAbout'),'ok')},
+ skills:function(){row(T('cmdSkills'),'ok')},
+ contact:function(){row(T('cmdContact'),'ok');D.getElementById('links').scrollIntoView({behavior:'smooth',block:'center'})},
  ping:function(){row('64 bytes from xkc: time=12ms','ok')},
- theme:function(){setTheme(!dark);row('主题已切换','ok')},
+ theme:function(){setTheme(!dark);row(T('cmdTheme'),'ok')},
  clear:function(){out.textContent=''},
- sudo:function(){row('权限不足：你不是 xkc。','w')}
+ sudo:function(){row(T('cmdSudo'),'w')}
 };
 inp.addEventListener('keydown',function(e){
   if(e.key!=='Enter')return;
   var v=inp.value.trim();inp.value='';if(!v)return;
   row('$ '+v,'p');var k=v.split(' ')[0].toLowerCase();
-  if(cmds.hasOwnProperty(k))cmds[k]();else row('找不到指令：'+k+'，输入 help 查看列表','w');
+  if(cmds.hasOwnProperty(k))cmds[k]();else row(T('cmdUnknown')+k+T('cmdUnknown2'),'w');
 });
 /* 自动演示 */
 var demo=['help','skills','ping'];
@@ -326,17 +351,18 @@ function fxl(){fc.clearRect(0,0,innerWidth,innerHeight);SP=SP.filter(function(p)
 addEventListener('pointerdown',function(e){burst(e.clientX,e.clientY,12)});
 function clamp(a,l,u){return Math.max(l,Math.min(u,a))}
 /* 模拟监控面板 */
-var mets=[{n:'CPU 使用率',u:'%',lo:8,hi:48,v:22},{n:'内存',u:'%',lo:38,hi:72,v:51},{n:'延迟',u:' ms',lo:8,hi:42,v:16}],dash=D.getElementById('dash');
+var mets=[{n:'cpu',u:'%',lo:8,hi:48,v:22},{n:'mem',u:'%',lo:38,hi:72,v:51},{n:'lat',u:' ms',lo:8,hi:42,v:16}],dash=D.getElementById('dash');
 function walk(m){m.v=clamp(m.v+(Math.random()-.5)*(m.hi-m.lo)*.25,m.lo,m.hi);return m.v}
 mets.forEach(function(m){m.h=[];for(var i=0;i<30;i++)m.h.push(walk(m));
   var c=D.createElement('div');c.className='card';c.innerHTML='<h3></h3><div class="v"></div><svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><polygon class="fill"/><polyline/></svg>';
-  c.firstChild.textContent=m.n;m.val=c.children[1];m.pl=c.querySelector('polyline');m.pg=c.querySelector('polygon');dash.appendChild(c)});
-function paint(){mets.forEach(function(m){var pts=m.h.map(function(v,i){return (i*120/29).toFixed(1)+','+(38-(v-m.lo)/(m.hi-m.lo)*34).toFixed(1)}).join(' ');m.pl.setAttribute('points',pts);m.pg.setAttribute('points',pts+' 120,40 0,40');m.val.textContent=Math.round(m.h[m.h.length-1])+m.u})}
+  m.label=c.firstChild;m.label.textContent=T(m.n);m.val=c.children[1];m.pl=c.querySelector('polyline');m.pg=c.querySelector('polygon');dash.appendChild(c)});
+function paint(){mets.forEach(function(m){if(m.label)m.label.textContent=T(m.n);var pts=m.h.map(function(v,i){return (i*120/29).toFixed(1)+','+(38-(v-m.lo)/(m.hi-m.lo)*34).toFixed(1)}).join(' ');m.pl.setAttribute('points',pts);m.pg.setAttribute('points',pts+' 120,40 0,40');m.val.textContent=Math.round(m.h[m.h.length-1])+m.u})}
 paint();
 if(!reduce)setInterval(function(){mets.forEach(function(m){m.h.push(walk(m));m.h.shift()});paint()},900);
 /* 清除 Bug 小游戏 */
 var arena=D.getElementById('arena'),msg=D.getElementById('msg'),sc=D.getElementById('sc'),tm=D.getElementById('tm'),bs=D.getElementById('bs'),go=D.getElementById('go');
-var bugs=[],score=0,left=0,running=false,best=0,tT,sT,raf;
+var bugs=[],score=0,left=0,running=false,best=0,tT,sT,raf,gameState='ready';
+function refreshDyn(){paint();if(gameState==='ready'){msg.textContent=T('msgReady');go.textContent=T('start')}else if(gameState==='over'){msg.textContent=T('gameOver')+score+T('gameOver2');go.textContent=T('again')}else{go.textContent=T('playing')}}
 var BUG='<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="5" ry="7"/><circle cx="12" cy="5.5" r="3"/><path d="M7 11 3 9M7 15H2M7.5 19 4 22M17 11l4-2M17 15h5M16.5 19 20 22M10 3 8 1M14 3l2-2"/></svg>';
 function spawn(){if(!running||bugs.length>=9)return;
   var b=D.createElement('button'),W2=arena.clientWidth-38,H2=arena.clientHeight-38,sp=1.3+Math.random()*1.6+(20-left)*.06,ang=Math.random()*6.28;
@@ -352,16 +378,16 @@ function loop(){var W2=arena.clientWidth-38,H2=arena.clientHeight-38;
   if(running)raf=requestAnimationFrame(loop)}
 function stop(){running=false;clearInterval(tT);clearInterval(sT);cancelAnimationFrame(raf);
   bugs.forEach(function(o){o.el.remove()});bugs=[];if(score>best){best=score;bs.textContent=best}
-  msg.textContent='时间到！你清除了 '+score+' 个 Bug。';msg.style.display='grid';go.textContent='再来一次'}
+  gameState='over';msg.textContent=T('gameOver')+score+T('gameOver2');msg.style.display='grid';go.textContent=T('again')}
 go.onclick=function(){if(running)return;
   [].forEach.call(arena.querySelectorAll('.bug'),function(e){e.remove()});bugs=[];
-  score=0;left=20;running=true;sc.textContent=0;tm.textContent=left;msg.style.display='none';go.textContent='进行中';
+  score=0;left=20;running=true;gameState='playing';sc.textContent=0;tm.textContent=left;msg.style.display='none';go.textContent=T('playing');
   spawn();spawn();sT=setInterval(spawn,650);
   tT=setInterval(function(){left--;tm.textContent=left;if(left<=0)stop()},1000);raf=requestAnimationFrame(loop)};
 /* 开机画面 */
 if(!reduce){
-  var boot=D.createElement('div'),bl=['xkc.sys 启动中…','载入头像…','检查服务器…','连接成功，欢迎光临'],spans=h.children,gone=false;
-  boot.className='boot';boot.innerHTML='<div id="bl"></div><div class="pb"><i></i></div><small>点击任意处跳过</small>';D.body.appendChild(boot);
+  var boot=D.createElement('div'),bl=[T('boot1'),T('boot2'),T('boot3'),T('boot4')],spans=h.children,gone=false;
+  boot.className='boot';boot.innerHTML='<div id="bl"></div><div class="pb"><i></i></div><small>'+T('bootSkip')+'</small>';D.body.appendChild(boot);
   for(var q=0;q<spans.length;q++)spans[q].style.animationDelay=(q*0.09+2.3)+'s';
   bl.forEach(function(t,i){setTimeout(function(){var d=D.createElement('div');d.textContent='> '+t;boot.querySelector('#bl').appendChild(d)},300+i*480)});
   requestAnimationFrame(function(){requestAnimationFrame(function(){boot.querySelector('i').style.width='100%'})});
@@ -370,30 +396,7 @@ if(!reduce){
   setTimeout(end,2600);boot.addEventListener('pointerdown',end);
 }
 
-/* 語言選擇：120 種語言，預設繁體中文 */
-var LANGS=[["zh-TW", "繁體中文"], ["zh-CN", "简体中文"], ["en", "English"], ["ja", "日本語"], ["ko", "한국어"], ["fr", "Français"], ["de", "Deutsch"], ["es", "Español"], ["pt", "Português"], ["it", "Italiano"], ["ru", "Русский"], ["ar", "العربية"], ["hi", "हिन्दी"], ["th", "ไทย"], ["vi", "Tiếng Việt"], ["id", "Bahasa Indonesia"], ["ms", "Bahasa Melayu"], ["tl", "Filipino"], ["nl", "Nederlands"], ["pl", "Polski"], ["tr", "Türkçe"], ["uk", "Українська"], ["cs", "Čeština"], ["sk", "Slovenčina"], ["hu", "Magyar"], ["ro", "Română"], ["bg", "Български"], ["hr", "Hrvatski"], ["sr", "Српски"], ["sl", "Slovenščina"], ["el", "Ελληνικά"], ["sv", "Svenska"], ["da", "Dansk"], ["no", "Norsk"], ["fi", "Suomi"], ["is", "Íslenska"], ["et", "Eesti"], ["lv", "Latviešu"], ["lt", "Lietuvių"], ["ga", "Gaeilge"], ["cy", "Cymraeg"], ["ca", "Català"], ["eu", "Euskara"], ["gl", "Galego"], ["fa", "فارسی"], ["ur", "اردو"], ["bn", "বাংলা"], ["ta", "தமிழ்"], ["te", "తెలుగు"], ["ml", "മലയാളം"], ["kn", "ಕನ್ನಡ"], ["mr", "मराठी"], ["gu", "ગુજરાતી"], ["pa", "ਪੰਜਾਬੀ"], ["ne", "नेपाली"], ["si", "සිංහල"], ["km", "ខ្មែរ"], ["lo", "ລາວ"], ["my", "မြန်မာ"], ["ka", "ქართული"], ["hy", "Հայերեն"], ["az", "Azərbaycan"], ["kk", "Қазақша"], ["uz", "Oʻzbek"], ["ky", "Кыргызча"], ["tg", "Тоҷикӣ"], ["mn", "Монгол"], ["iw", "עברית"], ["yi", "ייִדיש"], ["am", "አማርኛ"], ["sw", "Kiswahili"], ["ha", "Hausa"], ["yo", "Yorùbá"], ["ig", "Igbo"], ["zu", "isiZulu"], ["xh", "isiXhosa"], ["so", "Soomaali"], ["mg", "Malagasy"], ["sn", "ChiShona"], ["st", "Sesotho"], ["rw", "Kinyarwanda"], ["af", "Afrikaans"], ["sq", "Shqip"], ["be", "Беларуская"], ["bs", "Bosanski"], ["mk", "Македонски"], ["mt", "Malti"], ["lb", "Lëtzebuergesch"], ["fy", "Frysk"], ["eo", "Esperanto"], ["la", "Latina"], ["haw", "ʻŌlelo Hawaiʻi"], ["mi", "Te Reo Māori"], ["sm", "Gagana Samoa"], ["ht", "Kreyòl Ayisyen"], ["hmn", "Hmoob"], ["ku", "Kurdî"], ["ckb", "کوردیی ناوەندی"], ["ps", "پښتو"], ["sd", "سنڌي"], ["ug", "ئۇيغۇرچە"], ["tt", "Татарча"], ["as", "অসমীয়া"], ["bho", "भोजपुरी"], ["ceb", "Cebuano"], ["co", "Corsu"], ["dv", "ދިވެހި"], ["ee", "Eʋegbe"], ["ilo", "Ilocano"], ["jw", "Basa Jawa"], ["kok", "कोंकणी"], ["kri", "Krio"], ["ln", "Lingála"], ["lg", "Luganda"], ["mai", "मैथिली"], ["lus", "Mizo ṭawng"], ["ny", "Chichewa"], ["or", "ଓଡ଼ିଆ"], ["om", "Afaan Oromoo"], ["sa", "संस्कृतम्"]];
-var langsel=D.getElementById('langsel');
-LANGS.forEach(function(L){var o=D.createElement('option');o.value=L[0];o.textContent=L[1];langsel.appendChild(o)});
-var savedLang='zh-TW';
-try{savedLang=localStorage.getItem('xkc-lang')||'zh-TW'}catch(e){}
-if(!LANGS.some(function(L){return L[0]===savedLang}))savedLang='zh-TW';
-langsel.value=savedLang;
-function applyLang(code,tries){
-  var combo=D.querySelector('.goog-te-combo');
-  if(combo){combo.value=code;combo.dispatchEvent(new Event('change'))}
-  else if((tries||0)<40){setTimeout(function(){applyLang(code,(tries||0)+1)},400)}
-}
-langsel.addEventListener('change',function(){
-  try{localStorage.setItem('xkc-lang',langsel.value)}catch(e){}
-  applyLang(langsel.value);
-});
-window.googleTranslateElementInit=function(){
-  new google.translate.TranslateElement({pageLanguage:'zh-CN',includedLanguages:LANGS.map(function(L){return L[0]}).join(','),autoDisplay:false},'google_translate_element');
-  if(savedLang!=='zh-CN')applyLang(savedLang);
-};
-var gt=D.createElement('script');
-gt.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-D.body.appendChild(gt);
+applyLang(curLang);
 })();
 </script>
 </body>
