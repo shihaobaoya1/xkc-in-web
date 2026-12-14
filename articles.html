@@ -2,64 +2,218 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>文章 · xkc in web</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>文章 · xkc in web</title>
 <meta name="description" content="小可辰（xkc）的文章頁：分享電腦維修、網站搭建、伺服器運維的心得。">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<meta name="color-scheme" content="light dark">
+<script>
+/* 先套用已儲存的主題，避免閃爍；失敗也不影響閱讀 */
+try{var t=localStorage.getItem('xkc-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}
+</script>
 <style>
-:root{--bg:#dbeafe;--panel:rgba(255,255,255,.62);--panel2:rgba(255,255,255,.85);--ink:#082f5f;--mute:#3d6391;--line:rgba(37,99,235,.28);--accent:#0066ff;--accent2:#00c2ff;--shadow:0 24px 60px rgba(2,64,160,.18);--grad:linear-gradient(120deg,#0066ff,#00c2ff)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#020d1f;--panel:rgba(10,38,76,.55);--panel2:rgba(13,47,94,.8);--ink:#eaf4ff;--mute:#9db8d9;--line:rgba(96,165,250,.32);--accent:#3b9bff;--accent2:#22d3ee;--shadow:0 24px 60px rgba(0,0,0,.5);--grad:linear-gradient(120deg,#1d4ed8,#0ea5e9 55%,#22d3ee)}}
-:root[data-theme="dark"]{--bg:#020d1f;--panel:rgba(10,38,76,.55);--panel2:rgba(13,47,94,.8);--ink:#eaf4ff;--mute:#9db8d9;--line:rgba(96,165,250,.32);--accent:#3b9bff;--accent2:#22d3ee;--shadow:0 24px 60px rgba(0,0,0,.5);--grad:linear-gradient(120deg,#1d4ed8,#0ea5e9 55%,#22d3ee)}
+:root{
+  color-scheme:light;
+  --bg:#dbeafe;
+  --panel:rgba(255,255,255,.62);
+  --panel2:rgba(255,255,255,.88);
+  --ink:#082f5f;
+  --mute:#3d6391;
+  --line:rgba(37,99,235,.28);
+  --accent:#0066ff;
+  --accent2:#00a6fb;
+  --shadow:0 24px 60px rgba(2,64,160,.18);
+  --grad:linear-gradient(120deg,#0066ff,#00c2ff);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#020d1f;
+    --panel:rgba(10,38,76,.55);
+    --panel2:rgba(13,47,94,.85);
+    --ink:#eaf4ff;
+    --mute:#9db8d9;
+    --line:rgba(96,165,250,.32);
+    --accent:#3b9bff;
+    --accent2:#22d3ee;
+    --shadow:0 24px 60px rgba(0,0,0,.5);
+    --grad:linear-gradient(120deg,#1d4ed8,#0ea5e9 55%,#22d3ee);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#020d1f;
+  --panel:rgba(10,38,76,.55);
+  --panel2:rgba(13,47,94,.85);
+  --ink:#eaf4ff;
+  --mute:#9db8d9;
+  --line:rgba(96,165,250,.32);
+  --accent:#3b9bff;
+  --accent2:#22d3ee;
+  --shadow:0 24px 60px rgba(0,0,0,.5);
+  --grad:linear-gradient(120deg,#1d4ed8,#0ea5e9 55%,#22d3ee);
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.8;overflow-x:hidden;transition:background .4s,color .4s;
-background:
- radial-gradient(900px 520px at 12% -6%,rgba(0,194,255,.42),transparent 62%),
- radial-gradient(820px 560px at 96% 12%,rgba(0,102,255,.36),transparent 60%),
- radial-gradient(760px 620px at 50% 108%,rgba(34,211,238,.3),transparent 62%),
- linear-gradient(165deg,var(--bg),color-mix(in srgb,var(--bg) 55%,#7cc4ff) 55%,var(--bg));
-background-attachment:fixed}
-main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:34px 20px 96px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
-.back{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:0 10px 26px rgba(2,64,160,.14);transition:transform .15s,border-color .2s}
-.back:hover,.back:focus-visible{transform:translateY(-2px);border-color:var(--accent)}
-h1{font-size:clamp(2.4rem,8vw,4rem);font-weight:900;margin:0 0 10px;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  background-color:var(--bg);
+  font-family:"PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans TC","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.8;
+  overflow-x:hidden;
+  overflow-wrap:break-word;
+}
+/* 固定漸層背景：用 fixed 偽元素，避免 background-attachment:fixed 在手機上的抖動問題 */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(900px 520px at 12% -6%,rgba(0,194,255,.42),transparent 62%),
+    radial-gradient(820px 560px at 96% 12%,rgba(0,102,255,.36),transparent 60%),
+    radial-gradient(760px 620px at 50% 108%,rgba(34,211,238,.30),transparent 62%),
+    linear-gradient(165deg,var(--bg),var(--bg));
+  pointer-events:none;
+}
+main{
+  max-width:860px;
+  margin:0 auto;
+  padding:34px 20px calc(96px + env(safe-area-inset-bottom,0px));
+  padding-top:calc(34px + env(safe-area-inset-top,0px));
+}
+.back{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  padding:10px 22px;
+  border-radius:999px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  color:var(--ink);
+  font-weight:800;
+  text-decoration:none;
+  box-shadow:0 10px 26px rgba(2,64,160,.14);
+}
+.back:hover{border-color:var(--accent)}
+h1{
+  font-size:clamp(2.4rem,8vw,4rem);
+  font-weight:900;
+  margin:26px 0 10px;
+  line-height:1.15;
+  color:var(--accent);
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
 .lead{color:var(--mute);max-width:38em;margin:0 0 30px;font-size:1.05rem}
-.post{margin-bottom:22px;padding:30px 34px;background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
-.post summary{cursor:pointer;list-style:none}
+.post{
+  margin:0 0 22px;
+  padding:28px 32px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:28px;
+  box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);
+  backdrop-filter:blur(18px) saturate(1.5);
+}
+.post summary{
+  cursor:pointer;
+  list-style:none;
+  -webkit-tap-highlight-color:transparent;
+}
 .post summary::-webkit-details-marker{display:none}
-.post h2{font-size:1.5rem;font-weight:900;margin:0 0 6px;display:flex;align-items:center;gap:12px}
-.post h2::before{content:"";width:10px;height:28px;border-radius:6px;background:var(--grad);box-shadow:0 6px 18px rgba(0,120,255,.45);flex:none}
-.meta{color:var(--mute);font-size:.92rem;font-weight:700;margin:0 0 8px}
-.summary{color:var(--mute);margin:0}
-.toggle{display:inline-block;margin-top:14px;padding:7px 20px;border-radius:999px;background:var(--grad);color:#fff;font-weight:800;font-size:.92rem;box-shadow:0 12px 28px rgba(0,110,255,.38)}
-.post[open] .toggle{display:none}
+.post .title{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:1.45rem;
+  font-weight:900;
+  line-height:1.35;
+  margin:0 0 6px;
+}
+.post .title::before{
+  content:"";
+  width:10px;
+  height:28px;
+  border-radius:6px;
+  background:var(--grad);
+  box-shadow:0 6px 18px rgba(0,120,255,.45);
+  flex:none;
+}
+.meta{display:block;color:var(--mute);font-size:.92rem;font-weight:700;margin:0 0 8px}
+.summary{display:block;color:var(--mute);margin:0}
+.toggle{
+  display:inline-block;
+  margin-top:14px;
+  padding:7px 20px;
+  border-radius:999px;
+  background:var(--grad);
+  color:#fff;
+  font-weight:800;
+  font-size:.92rem;
+  box-shadow:0 12px 28px rgba(0,110,255,.38);
+}
+.toggle .less{display:none}
+.post[open] .toggle .more{display:none}
+.post[open] .toggle .less{display:inline}
 .body{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
 .body p{margin:0 0 14px}
 .body p:last-child{margin-bottom:0}
-a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
-#tg{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:21px;cursor:pointer;transition:transform .3s;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
-#tg:hover{transform:rotate(180deg)}
-footer{color:var(--mute);font-size:.88rem;text-align:center;letter-spacing:.3em;font-weight:700;margin-top:40px}
-@media (max-width:640px){main{padding:26px 16px 80px}.post{padding:24px 22px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+a:focus-visible,summary:focus-visible,button:focus-visible{
+  outline:3px solid var(--accent2);
+  outline-offset:3px;
+}
+#tg{
+  position:fixed;
+  right:18px;
+  bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  z-index:20;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--panel2);
+  color:var(--ink);
+  font-size:21px;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+}
+footer{
+  color:var(--mute);
+  font-size:.88rem;
+  text-align:center;
+  letter-spacing:.3em;
+  font-weight:700;
+  margin-top:40px;
+}
+@media (max-width:640px){
+  main{padding-left:16px;padding-right:16px}
+  .post{padding:22px 20px;border-radius:24px}
+  .post .title{font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<button id="tg" aria-label="切換明暗主題">◐</button>
+<button id="tg" type="button" aria-label="切換明暗主題">◐</button>
 <main>
-  <div class="top">
-    <a class="back" href="index.html">← 返回首頁</a>
-  </div>
+  <a class="back" href="index.html">← 返回首頁</a>
+
   <h1>文章</h1>
-  <p class="lead">這裡分享電腦維修、網站搭建、伺服器運維的心得與紀錄。點文章卡片就能展開閱讀全文。</p>
+  <p class="lead">這裡分享電腦維修、網站搭建、伺服器運維的心得與紀錄。點文章卡片就能展開閱讀全文，再點一次收起。</p>
 
   <details class="post" open>
     <summary>
-      <h2>歡迎來到我的網站</h2>
-      <p class="meta">2026-12-14</p>
-      <p class="summary">你好，我是小可辰，簡稱 xkc。這個網站是我的個人主頁，之後我會在這裡分享處理電腦問題、搭建網站和運維伺服器的心得。</p>
-      <span class="toggle">閱讀全文</span>
+      <span class="title">歡迎來到我的網站</span>
+      <span class="meta">2026-12-14</span>
+      <span class="summary">你好，我是小可辰，簡稱 xkc。這個網站是我的個人主頁，之後我會在這裡分享處理電腦問題、搭建網站和運維伺服器的心得。</span>
+      <span class="toggle"><span class="more">閱讀全文</span><span class="less">收起</span></span>
     </summary>
     <div class="body">
       <p>你好，我是小可辰，簡稱 xkc。這個網站是我的個人主頁，之後我會在這裡分享處理電腦問題、搭建網站和運維伺服器的心得。</p>
@@ -70,10 +224,10 @@ footer{color:var(--mute);font-size:.88rem;text-align:center;letter-spacing:.3em;
 
   <details class="post">
     <summary>
-      <h2>文章頁上線了</h2>
-      <p class="meta">2026-12-14</p>
-      <p class="summary">網站新增了一個獨立的文章頁，以後的文章都會集中放在這裡，首頁也有連結可以過來。</p>
-      <span class="toggle">閱讀全文</span>
+      <span class="title">文章頁上線了</span>
+      <span class="meta">2026-12-14</span>
+      <span class="summary">網站新增了一個獨立的文章頁，以後的文章都會集中放在這裡，首頁也有連結可以過來。</span>
+      <span class="toggle"><span class="more">閱讀全文</span><span class="less">收起</span></span>
     </summary>
     <div class="body">
       <p>網站新增了一個獨立的文章頁，就是你現在看的這一頁。以後的新文章都會集中放在這裡，首頁也有「📝 文章」連結可以點過來。</p>
@@ -85,10 +239,20 @@ footer{color:var(--mute);font-size:.88rem;text-align:center;letter-spacing:.3em;
 </main>
 <script>
 (function(){
-var R=document.documentElement;
-var dark=matchMedia('(prefers-color-scheme: dark)').matches;
-function setTheme(d){dark=d;R.setAttribute('data-theme',d?'dark':'light')}
-document.getElementById('tg').onclick=function(){setTheme(!dark)};
+  var root=document.documentElement;
+  var btn=document.getElementById('tg');
+  if(!btn){return;}
+  function isDark(){
+    var t=root.getAttribute('data-theme');
+    if(t==='dark'){return true;}
+    if(t==='light'){return false;}
+    return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  btn.addEventListener('click',function(){
+    var next=isDark()?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('xkc-theme',next);}catch(e){}
+  });
 })();
 </script>
 </body>
