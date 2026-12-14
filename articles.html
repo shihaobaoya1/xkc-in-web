@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>文章 · xkc in web</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="小可辰（xkc）的文章頁：分享電腦維修、網站搭建、伺服器運維的心得。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<style>
+:root{--bg:#dbeafe;--panel:rgba(255,255,255,.62);--panel2:rgba(255,255,255,.85);--ink:#082f5f;--mute:#3d6391;--line:rgba(37,99,235,.28);--accent:#0066ff;--accent2:#00c2ff;--shadow:0 24px 60px rgba(2,64,160,.18);--grad:linear-gradient(120deg,#0066ff,#00c2ff)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#020d1f;--panel:rgba(10,38,76,.55);--panel2:rgba(13,47,94,.8);--ink:#eaf4ff;--mute:#9db8d9;--line:rgba(96,165,250,.32);--accent:#3b9bff;--accent2:#22d3ee;--shadow:0 24px 60px rgba(0,0,0,.5);--grad:linear-gradient(120deg,#1d4ed8,#0ea5e9 55%,#22d3ee)}}
+:root[data-theme="dark"]{--bg:#020d1f;--panel:rgba(10,38,76,.55);--panel2:rgba(13,47,94,.8);--ink:#eaf4ff;--mute:#9db8d9;--line:rgba(96,165,250,.32);--accent:#3b9bff;--accent2:#22d3ee;--shadow:0 24px 60px rgba(0,0,0,.5);--grad:linear-gradient(120deg,#1d4ed8,#0ea5e9 55%,#22d3ee)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.8;overflow-x:hidden;transition:background .4s,color .4s;
+background:
+ radial-gradient(900px 520px at 12% -6%,rgba(0,194,255,.42),transparent 62%),
+ radial-gradient(820px 560px at 96% 12%,rgba(0,102,255,.36),transparent 60%),
+ radial-gradient(760px 620px at 50% 108%,rgba(34,211,238,.3),transparent 62%),
+ linear-gradient(165deg,var(--bg),color-mix(in srgb,var(--bg) 55%,#7cc4ff) 55%,var(--bg));
+background-attachment:fixed}
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:34px 20px 96px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.back{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:0 10px 26px rgba(2,64,160,.14);transition:transform .15s,border-color .2s}
+.back:hover,.back:focus-visible{transform:translateY(-2px);border-color:var(--accent)}
+h1{font-size:clamp(2.4rem,8vw,4rem);font-weight:900;margin:0 0 10px;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);max-width:38em;margin:0 0 30px;font-size:1.05rem}
+.post{margin-bottom:22px;padding:30px 34px;background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.post summary{cursor:pointer;list-style:none}
+.post summary::-webkit-details-marker{display:none}
+.post h2{font-size:1.5rem;font-weight:900;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+.post h2::before{content:"";width:10px;height:28px;border-radius:6px;background:var(--grad);box-shadow:0 6px 18px rgba(0,120,255,.45);flex:none}
+.meta{color:var(--mute);font-size:.92rem;font-weight:700;margin:0 0 8px}
+.summary{color:var(--mute);margin:0}
+.toggle{display:inline-block;margin-top:14px;padding:7px 20px;border-radius:999px;background:var(--grad);color:#fff;font-weight:800;font-size:.92rem;box-shadow:0 12px 28px rgba(0,110,255,.38)}
+.post[open] .toggle{display:none}
+.body{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.body p{margin:0 0 14px}
+.body p:last-child{margin-bottom:0}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+#tg{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:21px;cursor:pointer;transition:transform .3s;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+#tg:hover{transform:rotate(180deg)}
+footer{color:var(--mute);font-size:.88rem;text-align:center;letter-spacing:.3em;font-weight:700;margin-top:40px}
+@media (max-width:640px){main{padding:26px 16px 80px}.post{padding:24px 22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="tg" aria-label="切換明暗主題">◐</button>
+<main>
+  <div class="top">
+    <a class="back" href="index.html">← 返回首頁</a>
+  </div>
+  <h1>文章</h1>
+  <p class="lead">這裡分享電腦維修、網站搭建、伺服器運維的心得與紀錄。點文章卡片就能展開閱讀全文。</p>
+
+  <details class="post" open>
+    <summary>
+      <h2>歡迎來到我的網站</h2>
+      <p class="meta">2026-12-14</p>
+      <p class="summary">你好，我是小可辰，簡稱 xkc。這個網站是我的個人主頁，之後我會在這裡分享處理電腦問題、搭建網站和運維伺服器的心得。</p>
+      <span class="toggle">閱讀全文</span>
+    </summary>
+    <div class="body">
+      <p>你好，我是小可辰，簡稱 xkc。這個網站是我的個人主頁，之後我會在這裡分享處理電腦問題、搭建網站和運維伺服器的心得。</p>
+      <p>我平常處理的東西包括電腦維修、網站搭建、伺服器運維，還有影片剪輯。遇到有趣的問題、好用的工具，或是踩過的坑，我都會慢慢寫下來，放在這個文章頁裡。</p>
+      <p>如果你也有電腦或網站方面的問題，歡迎透過首頁的聯絡方式找我友好交流。謝謝你來逛我的網站！</p>
+    </div>
+  </details>
+
+  <details class="post">
+    <summary>
+      <h2>文章頁上線了</h2>
+      <p class="meta">2026-12-14</p>
+      <p class="summary">網站新增了一個獨立的文章頁，以後的文章都會集中放在這裡，首頁也有連結可以過來。</p>
+      <span class="toggle">閱讀全文</span>
+    </summary>
+    <div class="body">
+      <p>網站新增了一個獨立的文章頁，就是你現在看的這一頁。以後的新文章都會集中放在這裡，首頁也有「📝 文章」連結可以點過來。</p>
+      <p>每篇文章都是一張卡片，點一下就能展開看全文，再點一次收起。之後會陸續更新，敬請期待。</p>
+    </div>
+  </details>
+
+  <footer>xkc in web</footer>
+</main>
+<script>
+(function(){
+var R=document.documentElement;
+var dark=matchMedia('(prefers-color-scheme: dark)').matches;
+function setTheme(d){dark=d;R.setAttribute('data-theme',d?'dark':'light')}
+document.getElementById('tg').onclick=function(){setTheme(!dark)};
+})();
+</script>
+</body>
+</html>
