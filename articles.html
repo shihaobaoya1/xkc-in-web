@@ -109,20 +109,28 @@ h1{
   h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 }
 .lead{color:var(--mute);max-width:38em;margin:0 0 30px;font-size:1.05rem}
+/* 文章列表：每篇文章預設收起，只顯示標題列；點擊才展開全文。
+   之後新增文章時，複製一篇 <details class="post"> 疊加在列表裡即可，
+   文章再多，頁面一打開也只是清爽的標題列表，不會被長文和圖片卡爆。 */
+.posts{display:grid;gap:18px}
 .post{
-  margin:0 0 22px;
-  padding:28px 32px;
+  margin:0;
+  padding:24px 30px;
   background:var(--panel);
   border:1px solid var(--line);
   border-radius:28px;
   box-shadow:var(--shadow);
   -webkit-backdrop-filter:blur(18px) saturate(1.5);
   backdrop-filter:blur(18px) saturate(1.5);
+  transition:border-color .2s ease;
 }
+.post:hover{border-color:var(--accent)}
 .post summary{
+  display:block;
   cursor:pointer;
   list-style:none;
   -webkit-tap-highlight-color:transparent;
+  min-height:44px;
 }
 .post summary::-webkit-details-marker{display:none}
 .post .title{
@@ -144,11 +152,23 @@ h1{
   flex:none;
 }
 .meta{display:block;color:var(--mute);font-size:.92rem;font-weight:700;margin:0 0 8px}
-.summary{display:block;color:var(--mute);margin:0}
+/* 收起時摘要最多顯示兩行，避免標題列太長 */
+.summary{
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  color:var(--mute);
+  margin:0;
+}
+.post[open] .summary{display:block;overflow:visible}
 .toggle{
-  display:inline-block;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
   margin-top:14px;
-  padding:7px 20px;
+  padding:8px 20px;
   border-radius:999px;
   background:var(--grad);
   color:#fff;
@@ -156,6 +176,13 @@ h1{
   font-size:.92rem;
   box-shadow:0 12px 28px rgba(0,110,255,.38);
 }
+.toggle .chev{
+  display:inline-block;
+  font-size:.8em;
+  line-height:1;
+  transition:transform .25s ease;
+}
+.post[open] .toggle .chev{transform:rotate(180deg)}
 .toggle .less{display:none}
 .post[open] .toggle .more{display:none}
 .post[open] .toggle .less{display:inline}
@@ -211,29 +238,55 @@ footer{
   <a class="back" href="index.html">← 返回首頁</a>
 
   <h1>文章</h1>
-  <p class="lead">這裡分享電腦維修、網站搭建、伺服器運維的心得與紀錄。點文章卡片就能展開閱讀全文，再點一次收起。</p>
+  <p class="lead">這裡分享電腦維修、網站搭建、伺服器運維的心得與紀錄。每篇文章預設收起，只顯示標題列；點「展開閱讀」看全文，再點一次收起。</p>
 
-  <details class="post" open>
+  <!-- 文章列表：每篇文章是一個預設收起的 <details class="post"> 卡片。
+       新增文章時，複製下面「文章範本」註解裡的整段 <details>…</details>，
+       貼到列表最上方（最新文章放最前），換上標題、日期、摘要與內文即可。
+       注意：不要加 open 屬性，文章預設收起，頁面才不會被長文和圖片卡爆；
+       圖片記得加 loading="lazy" 延遲載入。
+
+       ===== 文章範本（複製這一段）=====
+       <details class="post">
+         <summary>
+           <span class="title">文章標題</span>
+           <span class="meta">YYYY-MM-DD</span>
+           <span class="summary">一兩行摘要，收起時顯示。</span>
+           <span class="toggle"><span class="more">展開閱讀</span><span class="less">收起</span><span class="chev" aria-hidden="true">▾</span></span>
+         </summary>
+         <div class="body">
+           <p>內文段落……</p>
+           <figure>
+             <img src="images/圖片檔名.svg" alt="圖片說明" loading="lazy" decoding="async">
+             <figcaption>圖說</figcaption>
+           </figure>
+         </div>
+       </details>
+       ===== 範本結束 ===== -->
+
+  <div class="posts" aria-label="文章列表">
+
+  <details class="post">
     <summary>
       <span class="title">Meta 全球大當機，我還以為是我家網路壞了</span>
       <span class="meta">2026-12-14</span>
       <span class="summary">中午我正讓 Muse 處理一些事情，結果突然就炸了。Facebook、WhatsApp、Instagram、Muse 全系列一起當機，嚇死我了🤣</span>
-      <span class="toggle"><span class="more">閱讀全文</span><span class="less">收起</span></span>
+      <span class="toggle"><span class="more">展開閱讀</span><span class="less">收起</span><span class="chev" aria-hidden="true">▾</span></span>
     </summary>
     <div class="body">
       <p>Wtf？今天中午我正讓 Muse 處理一些事情，結果突然就炸了，畫面直接跳出「沒有網路連線」。我第一反應當然是：是不是我家網路又出問題了？</p>
       <figure>
-        <img src="images/meta-outage-1.svg" alt="Muse App 跳出「沒有網路連線」提示的截圖" loading="lazy">
+        <img src="images/meta-outage-1.svg" alt="Muse App 跳出「沒有網路連線」提示的截圖" loading="lazy" decoding="async">
         <figcaption>Muse 直接跳出「沒有網路連線」，我還以為是我家網路壞了。</figcaption>
       </figure>
       <p>重新整理之後，畫面就卡在載入中的「蓄勢待發」，一直轉、一直等，就是進不去。那種感覺真的很像自己這邊出事，差點就要開始折騰路由器了。</p>
       <figure class="wide">
-        <img src="images/meta-outage-2.svg" alt="Muse 載入中畫面顯示「蓄勢待發」的截圖" loading="lazy">
+        <img src="images/meta-outage-2.svg" alt="Muse 載入中畫面顯示「蓄勢待發」的截圖" loading="lazy" decoding="async">
         <figcaption>卡在「蓄勢待發」的載入畫面，怎麼等都進不去。</figcaption>
       </figure>
       <p>結果一查才發現，根本不是我家網路的問題——是 Meta 全系列應用全球大當機！Facebook、WhatsApp、Instagram、Threads，連 Muse 都一起無法使用。台灣、香港、新加坡、日本、美國到處都有人回報，當了兩個多小時才陸續恢復，原因到現在還沒公布。</p>
       <figure>
-        <img src="images/meta-outage-3.svg" alt="Downdetector 顯示 Muse 故障回報的截圖" loading="lazy">
+        <img src="images/meta-outage-3.svg" alt="Downdetector 顯示 Muse 故障回報的截圖" loading="lazy" decoding="async">
         <figcaption>Downdetector 上 Muse 的故障回報直接衝上去，全球都在當。</figcaption>
       </figure>
       <p>所以說，不要折騰是不是自己家網路問題了，全球都當機了。是算力跟不上還是咋了，我讓它處理一些事情就炸了？？？</p>
@@ -241,6 +294,8 @@ footer{
       <p>原文出處：<a href="https://x.com/shihaobaoya/status/2132353922098676165?s=19" target="_blank" rel="noopener noreferrer">我在 X 上的貼文（@shihaobaoya）</a></p>
     </div>
   </details>
+
+  </div><!-- /.posts 文章列表結束；新文章複製範本貼在列表最上方 -->
 
   <footer>xkc in web</footer>
 </main>
