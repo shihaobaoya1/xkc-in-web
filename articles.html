@@ -199,15 +199,19 @@ h1{
 .share h2{font-size:1.15rem;font-weight:900;margin:0 0 14px}
 .share-row{display:flex;flex-wrap:wrap;gap:10px}
 .share-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-height:44px;padding:10px 18px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:46px;padding:7px 16px 7px 8px;border-radius:999px;
   background:var(--panel2);border:1px solid var(--line);
   color:var(--ink);font:inherit;font-weight:800;font-size:.95rem;
   text-decoration:none;cursor:pointer;
   box-shadow:0 8px 22px rgba(2,64,160,.12);
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
 }
-.share-btn:hover{border-color:var(--accent)}
-.share-note{color:var(--mute);font-size:.88rem;margin:12px 0 0}
+.share-btn:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 12px 26px rgba(2,64,160,.18)}
+.share-btn:active{transform:translateY(0)}
+.share-icon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none}
+.share-icon svg{width:16px;height:16px;fill:#fff;display:block}
+.share-icon svg.stroke{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 /* 追蹤區：文章展開後文末的追蹤更新列表，新更新照格式往下加 */
 .comments{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
 .comments h2{font-size:1.15rem;font-weight:900;margin:0 0 16px}
@@ -362,11 +366,28 @@ footer{
 </script>
 <script>
 /* 每篇文章文末自動加分享列：X / Telegram / WhatsApp / Facebook 用官方分享連結，
-   Instagram 沒有網頁分享連結，改用手機原生分享選單，沒有時複製連結。 */
+   圖示為內嵌 SVG 品牌圖示，不載入第三方小工具。 */
 (function(){
   var CANONICAL='https://xkcblog.online/articles.html';
+  var ICONS={
+    x:'<svg viewBox="0 0 512 512" aria-hidden="true"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg>',
+    telegram:'<svg viewBox="0 0 496 512" aria-hidden="true"><path d="M248 8C111 8 0 119 0 256s111 248 248 248 248-111 248-248S385 8 248 8zm121.8 169.9l-40.7 191.8c-3.1 13.6-11.1 16.9-22.6 10.5l-62.4-46-30.1 29c-3.3 3.3-6.1 6.1-12.5 6.1l4.4-63.1 114.9-103.8c5-4.4-1.1-6.9-7.8-2.5l-142 89.5-61.2-19.1c-13.3-4.2-13.6-13.3 2.8-19.7l239.2-92.2c11.1-4 20.8 2.7 17.9 19.5z"/></svg>',
+    whatsapp:'<svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>',
+    facebook:'<svg viewBox="0 0 320 512" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>',
+    link:'<svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+    share:'<svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>'
+  };
+  function fillBtn(el,icon,bg,label){
+    var span=document.createElement('span');
+    span.className='share-icon';
+    span.style.background=bg;
+    span.innerHTML=ICONS[icon];
+    el.appendChild(span);
+    el.appendChild(document.createTextNode(label));
+  }
   function copyText(text,btn){
-    function done(){var old=btn.textContent;btn.textContent='已複製連結 ✓';setTimeout(function(){btn.textContent=old;},2000);}
+    var label=btn.lastChild;
+    function done(){var old=label.textContent;label.textContent='已複製 ✓';setTimeout(function(){label.textContent=old;},2000);}
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done,function(){fallback();});
     }else{fallback();}
@@ -386,64 +407,47 @@ footer{
     var url=CANONICAL+(post.id?'#'+post.id:'');
     var t=encodeURIComponent(title),u=encodeURIComponent(url);
     var links=[
-      ['𝕏 分享到 X','https://twitter.com/intent/tweet?text='+t+'&url='+u],
-      ['✈️ Telegram','https://t.me/share/url?url='+u+'&text='+t],
-      ['💬 WhatsApp','https://wa.me/?text='+t+'%20'+u],
-      ['f Facebook','https://www.facebook.com/sharer/sharer.php?u='+u]
+      ['x','#000','X','https://twitter.com/intent/tweet?text='+t+'&url='+u],
+      ['telegram','#229ed9','Telegram','https://t.me/share/url?url='+u+'&text='+t],
+      ['whatsapp','#25d366','WhatsApp','https://wa.me/?text='+t+'%20'+u],
+      ['facebook','#1877f2','Facebook','https://www.facebook.com/sharer/sharer.php?u='+u]
     ];
     var section=document.createElement('section');
     section.className='share';
     section.setAttribute('aria-label','分享這篇文章');
     var h=document.createElement('h2');
-    h.textContent='🔗 分享這篇文章';
+    h.textContent='分享這篇文章';
     section.appendChild(h);
     var row=document.createElement('div');
     row.className='share-row';
     links.forEach(function(item){
       var a=document.createElement('a');
       a.className='share-btn';
-      a.href=item[1];
+      a.href=item[3];
       a.target='_blank';
       a.rel='noopener';
-      a.textContent=item[0];
+      fillBtn(a,item[0],item[1],item[2]);
       row.appendChild(a);
     });
-    var ig=document.createElement('button');
-    ig.type='button';
-    ig.className='share-btn';
-    ig.textContent='📷 Instagram';
-    ig.addEventListener('click',function(){
-      if(navigator.share){
-        navigator.share({title:title,text:title,url:url}).catch(function(){});
-      }else{
-        copyText(url,ig);
-      }
-    });
-    row.appendChild(ig);
     var copy=document.createElement('button');
     copy.type='button';
     copy.className='share-btn';
-    copy.textContent='📋 複製連結';
+    fillBtn(copy,'link','#64748b','複製連結');
     copy.addEventListener('click',function(){copyText(url,copy);});
     row.appendChild(copy);
     if(navigator.share){
       var more=document.createElement('button');
       more.type='button';
       more.className='share-btn';
-      more.textContent='↗ 更多分享';
+      fillBtn(more,'share','#2563eb','更多分享');
       more.addEventListener('click',function(){
         navigator.share({title:title,text:title,url:url}).catch(function(){});
       });
       row.appendChild(more);
     }
     section.appendChild(row);
-    var note=document.createElement('p');
-    note.className='share-note';
-    note.textContent='Instagram 沒有網頁分享連結，點它會開手機的分享選單（電腦上會複製連結，再貼到 Instagram 即可）。';
-    section.appendChild(note);
     body.appendChild(section);
   });
-  /* 從分享連結進來時，自動展開被分享的那一篇 */
   if(location.hash){
     var target=document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if(target&&target.classList.contains('post')){
