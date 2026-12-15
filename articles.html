@@ -194,6 +194,20 @@ h1{
 .body figure.wide img{max-width:560px}
 .body figcaption{color:var(--mute);font-size:.9rem;font-weight:700;margin-top:10px}
 .body a{color:var(--accent);font-weight:800;overflow-wrap:anywhere}
+/* 分享列：每篇文章展開後文末自動加上，見頁尾 script */
+.share{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.share h2{font-size:1.15rem;font-weight:900;margin:0 0 14px}
+.share-row{display:flex;flex-wrap:wrap;gap:10px}
+.share-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:10px 18px;border-radius:999px;
+  background:var(--panel2);border:1px solid var(--line);
+  color:var(--ink);font:inherit;font-weight:800;font-size:.95rem;
+  text-decoration:none;cursor:pointer;
+  box-shadow:0 8px 22px rgba(2,64,160,.12);
+}
+.share-btn:hover{border-color:var(--accent)}
+.share-note{color:var(--mute);font-size:.88rem;margin:12px 0 0}
 /* 追蹤區：文章展開後文末的追蹤更新列表，新更新照格式往下加 */
 .comments{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
 .comments h2{font-size:1.15rem;font-weight:900;margin:0 0 16px}
@@ -258,7 +272,9 @@ footer{
        圖片記得加 loading="lazy" 延遲載入。
 
        ===== 文章範本（複製這一段）=====
-       <details class="post">
+       每篇給一個不重複的 id（英文小寫加連字號），分享連結會帶這個 id，
+       別人點開會自動展開這一篇；文末分享列由頁尾 script 自動加上，不用手寫。
+       <details class="post" id="文章的英文-id">
          <summary>
            <span class="title">文章標題</span>
            <span class="meta">YYYY-MM-DD</span>
@@ -277,7 +293,7 @@ footer{
 
   <div class="posts" aria-label="文章列表">
 
-  <details class="post">
+  <details class="post" id="meta-outage-2026-12-14">
     <summary>
       <span class="title">Meta 全球大當機，我還以為是我家網路壞了</span>
       <span class="meta">2026-12-14</span>
@@ -342,6 +358,99 @@ footer{
     root.setAttribute('data-theme',next);
     try{localStorage.setItem('xkc-theme',next);}catch(e){}
   });
+})();
+</script>
+<script>
+/* 每篇文章文末自動加分享列：X / Telegram / WhatsApp / Facebook 用官方分享連結，
+   Instagram 沒有網頁分享連結，改用手機原生分享選單，沒有時複製連結。 */
+(function(){
+  var CANONICAL='https://xkcblog.online/articles.html';
+  function copyText(text,btn){
+    function done(){var old=btn.textContent;btn.textContent='已複製連結 ✓';setTimeout(function(){btn.textContent=old;},2000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}catch(e){}
+      document.body.removeChild(ta);
+    }
+  }
+  document.querySelectorAll('.post').forEach(function(post){
+    var body=post.querySelector('.body');
+    var titleEl=post.querySelector('.title');
+    if(!body||!titleEl){return;}
+    var title=titleEl.textContent.trim();
+    var url=CANONICAL+(post.id?'#'+post.id:'');
+    var t=encodeURIComponent(title),u=encodeURIComponent(url);
+    var links=[
+      ['𝕏 分享到 X','https://twitter.com/intent/tweet?text='+t+'&url='+u],
+      ['✈️ Telegram','https://t.me/share/url?url='+u+'&text='+t],
+      ['💬 WhatsApp','https://wa.me/?text='+t+'%20'+u],
+      ['f Facebook','https://www.facebook.com/sharer/sharer.php?u='+u]
+    ];
+    var section=document.createElement('section');
+    section.className='share';
+    section.setAttribute('aria-label','分享這篇文章');
+    var h=document.createElement('h2');
+    h.textContent='🔗 分享這篇文章';
+    section.appendChild(h);
+    var row=document.createElement('div');
+    row.className='share-row';
+    links.forEach(function(item){
+      var a=document.createElement('a');
+      a.className='share-btn';
+      a.href=item[1];
+      a.target='_blank';
+      a.rel='noopener';
+      a.textContent=item[0];
+      row.appendChild(a);
+    });
+    var ig=document.createElement('button');
+    ig.type='button';
+    ig.className='share-btn';
+    ig.textContent='📷 Instagram';
+    ig.addEventListener('click',function(){
+      if(navigator.share){
+        navigator.share({title:title,text:title,url:url}).catch(function(){});
+      }else{
+        copyText(url,ig);
+      }
+    });
+    row.appendChild(ig);
+    var copy=document.createElement('button');
+    copy.type='button';
+    copy.className='share-btn';
+    copy.textContent='📋 複製連結';
+    copy.addEventListener('click',function(){copyText(url,copy);});
+    row.appendChild(copy);
+    if(navigator.share){
+      var more=document.createElement('button');
+      more.type='button';
+      more.className='share-btn';
+      more.textContent='↗ 更多分享';
+      more.addEventListener('click',function(){
+        navigator.share({title:title,text:title,url:url}).catch(function(){});
+      });
+      row.appendChild(more);
+    }
+    section.appendChild(row);
+    var note=document.createElement('p');
+    note.className='share-note';
+    note.textContent='Instagram 沒有網頁分享連結，點它會開手機的分享選單（電腦上會複製連結，再貼到 Instagram 即可）。';
+    section.appendChild(note);
+    body.appendChild(section);
+  });
+  /* 從分享連結進來時，自動展開被分享的那一篇 */
+  if(location.hash){
+    var target=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(target&&target.classList.contains('post')){
+      target.open=true;
+      target.scrollIntoView();
+    }
+  }
 })();
 </script>
 </body>
