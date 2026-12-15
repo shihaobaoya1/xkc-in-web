@@ -137,60 +137,12 @@ footer{color:var(--mute);font-size:.88rem;text-align:center;letter-spacing:.3em;
 .artlink a{display:inline-flex;align-items:center;gap:10px;padding:16px 34px;border-radius:999px;background:var(--grad);color:#fff;font-weight:900;font-size:1.05rem;text-decoration:none;box-shadow:0 16px 34px rgba(0,90,220,.32);transition:transform .15s,box-shadow .2s}
 .artlink a:hover,.artlink a:focus-visible{transform:translateY(-3px);box-shadow:0 22px 44px rgba(0,110,255,.45)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 span{opacity:1;transform:none}.js .rv{opacity:1;transform:none}}
-
-/* ===== 2026-12-15 首頁大改版：sticky 導覽 + 現代卡片佈局（藍色玻璃保留） ===== */
-html{scroll-padding-top:96px}
-main{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1080px;padding:18px 20px 80px}
-main>*{grid-column:1/-1;min-width:0}
-main>#server,main>#game{grid-column:auto}
-.hero,section,.term,.langbar{margin-bottom:0}
-.topnav{position:sticky;top:12px;z-index:30;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 44px rgba(2,64,160,.20);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
-.topnav .logo{font-weight:900;font-size:1.15rem;letter-spacing:.04em;text-decoration:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;flex:none}
-.topnav .logo i{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:12px;background:var(--grad);color:#fff;font-style:normal;font-size:.82rem;vertical-align:-11px;box-shadow:0 10px 24px rgba(0,110,255,.4)}
-.navlinks{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.navlinks::-webkit-scrollbar{display:none}
-.navlinks a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;color:var(--ink);font-weight:800;font-size:.95rem;text-decoration:none;transition:background .2s,color .2s,transform .15s}
-.navlinks a:hover{background:var(--grad);color:#fff;transform:translateY(-1px)}
-.hero{min-height:56vh;border-radius:36px;padding:56px 46px 44px;overflow:hidden;position:relative}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
-.cta{display:inline-flex;align-items:center;min-height:48px;padding:11px 26px;border-radius:999px;font-weight:900;text-decoration:none;transition:transform .15s,box-shadow .2s}
-.cta.primary{background:var(--grad);color:#fff;box-shadow:0 16px 36px rgba(0,110,255,.4)}
-.cta.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 26px rgba(2,64,160,.14)}
-.cta:hover{transform:translateY(-2px)}
-section{border-radius:28px;padding:34px 36px;transition:transform .25s,box-shadow .25s}
-section:hover{box-shadow:0 30px 70px rgba(2,64,160,.24)}
-.term{border-radius:28px}
-.links{grid-template-columns:repeat(4,1fr)}
-.links a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 10px 20px;border-radius:24px;font-size:1rem}
-.links svg{width:30px;height:30px;margin:0;padding:13px;box-sizing:content-box;border-radius:50%;background:rgba(255,255,255,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
-.artlink{margin:0}
-.langbar{border-radius:28px}
-footer{padding:18px;border-radius:999px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-@media (max-width:820px){main{grid-template-columns:1fr}main>#server,main>#game{grid-column:1/-1}.links{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){
-  main{padding:12px 14px 72px;gap:18px}
-  .topnav{top:8px;padding:8px 8px 8px 14px;gap:8px}
-  .topnav .logo{font-size:1rem}.topnav .logo i{width:30px;height:30px;margin-right:5px;vertical-align:-9px}
-  .navlinks a{padding:8px 12px;font-size:.9rem}
-  .hero{padding:48px 24px 32px;border-radius:28px}
-  section{padding:28px 22px;border-radius:24px}
-  .cta{flex:1;justify-content:center;padding:11px 14px}
-}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas><div id="glow"></div><div id="bar"></div>
 <button id="tg" aria-label="切换明暗主题">◐</button>
 <main id="top">
-<nav class="topnav" aria-label="主導覽">
-  <a class="logo" href="#top"><i>x</i>xkc</a>
-  <div class="navlinks">
-    <a href="#skills" data-i18n="skillsH">我的专业</a>
-    <a href="#work" data-i18n="workH">我怎么工作</a>
-    <a href="articles.html" data-i18n="articlesLink">📝 文章</a>
-    <a href="#contact" data-i18n="contactH">怎么联系我？</a>
-  </div>
-</nav>
 <div class="hero">
   <div>
     <div class="av">
@@ -200,10 +152,6 @@ footer{padding:18px;border-radius:999px;background:var(--panel);border:1px solid
     <h1 id="t" aria-label="是小可辰呀">是小可辰呀</h1>
     <p class="lead" data-i18n="lead">一个宅在家的14岁初中生，专业处理各类电脑问题、网站以及服务器。欢迎各位友好交流——来自亚洲。</p>
     <div class="status"><span class="dot"></span><span data-i18n="status">可立即开始工作</span></div>
-    <div class="hero-cta">
-      <a class="cta primary" href="articles.html" data-i18n="articlesLink">📝 文章</a>
-      <a class="cta ghost" href="#contact" data-i18n="contactH">怎么联系我？</a>
-    </div>
   </div>
   <div class="tilt"><div class="rack" id="rack" aria-hidden="true">
     <div class="unit"><i></i><span class="leds"><b></b><b></b><b></b></span></div>
