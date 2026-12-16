@@ -290,13 +290,15 @@ footer .foot-av:not([src]){visibility:hidden}
 
 /* 手機版：不要旋轉 */
 @media (max-width:700px){
- .blob,.wave,.ring,.ring span,.core{animation:none!important}
- .blob{transform:none!important}
- .wave{transform:none!important}
+ html::before,html::after,.ring,.ring span,.core{animation:none!important}
+ html::before{transform:none!important}
+ html::after{transform:none!important}
  .av img:hover{transform:none}
  .orbit{width:min(290px,78vw)}
  .ring span{font-size:.88rem;padding:6px 13px;max-width:38vw}
 }
+
+@media (max-width:700px){body::before,body::after,html::before,html::after{animation:none!important;transform:none!important}}
 </style>
 </head>
 <body>
