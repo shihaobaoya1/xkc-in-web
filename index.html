@@ -190,15 +190,16 @@ img.xkc-av:not([src]){visibility:hidden}
 @media (max-width:640px){.av{flex-wrap:wrap}.bub{max-width:calc(100vw - 190px)}main{padding-left:16px;padding-right:16px}.term{padding-left:16px;padding-right:16px}}
 
 /* 軌道標籤固定四方，不再卡住/消失 */
-.ring{animation:spin 40s linear infinite}
+.ring{animation:none}
 .ring b{transform:none!important;left:50%;top:50%}
-.ring span{animation:none!important;transform:none!important;translate:-50% -50%;z-index:3}
+.ring span{animation:orbitfloat 3.2s ease-in-out infinite;transform:none!important;translate:-50% -50%;z-index:3}
 .ring b:nth-child(1){left:50%;top:0}
 .ring b:nth-child(2){left:100%;top:50%}
 .ring b:nth-child(3){left:50%;top:100%}
 .ring b:nth-child(4){left:0;top:50%}
 .orbit:hover .ring{animation-play-state:paused}
 @media (hover:none){.orbit:hover .ring{animation-play-state:running}}
+@keyframes orbitfloat{50%{translate:-50% calc(-50% - 4px)}}
 </style>
 </head>
 <body>
