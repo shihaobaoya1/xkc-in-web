@@ -287,6 +287,16 @@ html{overflow-x:hidden}
 .post .title{overflow-wrap:anywhere}
 footer .foot-av:not([src]){visibility:hidden}
 @media (max-width:640px){.share-btn{flex:1 1 calc(50% - 10px)}}
+
+/* 手機版：不要旋轉 */
+@media (max-width:700px){
+ .blob,.wave,.ring,.ring span,.core{animation:none!important}
+ .blob{transform:none!important}
+ .wave{transform:none!important}
+ .av img:hover{transform:none}
+ .orbit{width:min(290px,78vw)}
+ .ring span{font-size:.88rem;padding:6px 13px;max-width:38vw}
+}
 </style>
 </head>
 <body>
