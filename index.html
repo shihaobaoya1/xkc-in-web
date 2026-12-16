@@ -149,12 +149,12 @@ body{background:radial-gradient(900px 520px at 8% -6%,rgba(255,217,77,.55),trans
 .hero::after{opacity:.28}
 
 /* PixelOS 有機弧形色塊：左上奶油黃大色塊、右上白色波浪、左下淺黃圓弧 */
-body::before{content:"";position:fixed;top:-180px;left:-160px;width:560px;height:480px;background:#ffe9a8;border-radius:46% 54% 62% 38%/52% 44% 56% 48%;z-index:0;pointer-events:none;opacity:.85}
-body::after{content:"";position:fixed;top:-220px;right:-180px;width:620px;height:460px;background:rgba(255,255,255,.75);border-radius:38% 62% 44% 56%/58% 42% 58% 42%;z-index:0;pointer-events:none}
-:root[data-theme="dark"] body::before{background:#574a22}
-:root[data-theme="dark"] body::after{background:rgba(255,233,168,.10)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{background:#574a22}:root:not([data-theme="light"]) body::after{background:rgba(255,233,168,.10)}}
-@media (max-width:640px){body::before{width:340px;height:300px;top:-120px;left:-110px}body::after{width:360px;height:280px;top:-140px;right:-120px}}
+body::before{content:"";position:fixed;top:-260px;left:-220px;width:820px;height:700px;background:#ffdf6b;border-radius:46% 54% 62% 38%/52% 44% 56% 48%;z-index:0;pointer-events:none;opacity:1;box-shadow:0 0 0 46px rgba(255,233,168,.55)}
+body::after{content:"";position:fixed;top:-300px;right:-260px;width:880px;height:640px;background:#ffffff;border-radius:38% 62% 44% 56%/58% 42% 58% 42%;z-index:0;pointer-events:none;opacity:.95;box-shadow:0 0 0 40px rgba(255,255,255,.45)}
+:root[data-theme="dark"] body::before{background:#8a6d1f;box-shadow:0 0 0 46px rgba(138,109,31,.35)}
+:root[data-theme="dark"] body::after{background:rgba(255,233,168,.16);box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{background:#8a6d1f;box-shadow:0 0 0 46px rgba(138,109,31,.35)}:root:not([data-theme="light"]) body::after{background:rgba(255,233,168,.16);box-shadow:none}}
+@media (max-width:640px){body::before{width:520px;height:460px;top:-200px;left:-190px}body::after{width:540px;height:420px;top:-210px;right:-200px}}
 </style>
 </head>
 <body>
