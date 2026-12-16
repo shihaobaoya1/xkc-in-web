@@ -169,6 +169,12 @@ body::after{animation:waveMorph 18s ease-in-out infinite}
 .core .xkc-av{width:100%;height:100%}
 .hero-av{position:absolute;top:16px;right:20px;width:46px;height:46px;border:3px solid #ffd94d;box-shadow:0 10px 24px rgba(160,120,20,.35);z-index:2}
 footer .xkc-av{width:38px;height:38px;margin:0 auto;border:2px solid #ffd94d}
+
+/* 煥新補齊：開機動畫暖色 */
+.boot{background:radial-gradient(800px 500px at 50% 30%,#8a6d1f,#26241c 68%)}
+.boot .pb i{background:linear-gradient(90deg,#f59e0b,#ffd94d);box-shadow:0 0 16px #ffd94d}
+.term{border-color:rgba(255,217,77,.4)}
+.term::before{color:#fde68a;border-bottom-color:rgba(255,217,77,.25)}
 </style>
 </head>
 <body>
@@ -382,7 +388,7 @@ if(reduce){cmds.help()}else{
 inp.addEventListener('focus',function(){di=99});
 /* 点击火花 */
 var fx=D.createElement('canvas');fx.setAttribute('aria-hidden','true');fx.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30';D.body.appendChild(fx);
-var fc=fx.getContext('2d'),SP=[],fr=0,cols=['#00a6fb','#0057e7','#0077ff','#2563eb'];
+var fc=fx.getContext('2d'),SP=[],fr=0,cols=['#f59e0b','#ffd94d','#eab308','#fde68a'];
 function fsize(){fx.width=innerWidth*dpr;fx.height=innerHeight*dpr;fc.setTransform(dpr,0,0,dpr,0,0)}
 fsize();addEventListener('resize',fsize);
 function burst(x,y,n){if(reduce)return;for(var i=0;i<n;i++){var a=Math.random()*6.28,s=2+Math.random()*4;SP.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,l:1,c:cols[i%4]})}if(!fr)fr=requestAnimationFrame(fxl)}
