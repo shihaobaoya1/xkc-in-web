@@ -155,6 +155,13 @@ body::after{content:"";position:fixed;top:-300px;right:-260px;width:880px;height
 :root[data-theme="dark"] body::after{background:rgba(255,233,168,.16);box-shadow:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{background:#8a6d1f;box-shadow:0 0 0 46px rgba(138,109,31,.35)}:root:not([data-theme="light"]) body::after{background:rgba(255,233,168,.16);box-shadow:none}}
 @media (max-width:640px){body::before{width:520px;height:460px;top:-200px;left:-190px}body::after{width:540px;height:420px;top:-210px;right:-200px}}
+
+/* 弧形色塊動態：緩慢漂移＋形狀變形 */
+@keyframes blobMorph{0%,100%{border-radius:46% 54% 62% 38%/52% 44% 56% 48%;transform:translate(0,0) rotate(0deg) scale(1)}33%{border-radius:58% 42% 44% 56%/44% 58% 42% 56%;transform:translate(46px,30px) rotate(7deg) scale(1.06)}66%{border-radius:40% 60% 56% 44%/60% 40% 60% 40%;transform:translate(-24px,54px) rotate(-6deg) scale(.96)}}
+@keyframes waveMorph{0%,100%{border-radius:38% 62% 44% 56%/58% 42% 58% 42%;transform:translate(0,0) rotate(0deg) scale(1)}50%{border-radius:56% 44% 60% 40%/42% 58% 44% 56%;transform:translate(-52px,38px) rotate(-7deg) scale(1.07)}}
+body::before{animation:blobMorph 14s ease-in-out infinite}
+body::after{animation:waveMorph 18s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
 </style>
 </head>
 <body>
