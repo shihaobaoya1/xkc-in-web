@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>文章 · xkc in web</title>
-<meta name="description" content="小可辰（xkc）的文章頁：分享電腦維修、網站搭建、伺服器運維的心得。">
+<title>文章 · 是小可辰呀</title>
+<meta name="description" content="小可辰的文章頁：分享電腦維修、網站搭建、伺服器運維的心得。">
 <meta name="color-scheme" content="light dark">
 <script>
 /* 先套用已儲存的主題，避免閃爍；失敗也不影響閱讀 */
@@ -259,6 +259,19 @@ footer{
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* 全站煥新：PixelOS 奶油黃（與首頁一致） */
+:root{--bg:#fff8e6;--panel:rgba(255,255,255,.78);--panel2:rgba(255,255,255,.94);--ink:#2b2b26;--mute:#6b6656;--line:rgba(180,140,20,.32);--accent:#b8860b;--accent2:#eab308;--shadow:0 24px 60px rgba(160,120,20,.18);--grad:linear-gradient(120deg,#f59e0b,#ffd94d 55%,#fde68a)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a14;--panel:rgba(52,48,36,.72);--panel2:rgba(66,60,44,.92);--ink:#fef9e7;--mute:#d6c9a3;--line:rgba(255,217,77,.34);--accent:#ffd94d;--accent2:#f59e0b;--shadow:0 24px 60px rgba(0,0,0,.5);--grad:linear-gradient(120deg,#d97706,#ffd94d 55%,#fde68a)}}
+:root[data-theme="dark"]{--bg:#1c1a14;--panel:rgba(52,48,36,.72);--panel2:rgba(66,60,44,.92);--ink:#fef9e7;--mute:#d6c9a3;--line:rgba(255,217,77,.34);--accent:#ffd94d;--accent2:#f59e0b;--shadow:0 24px 60px rgba(0,0,0,.5);--grad:linear-gradient(120deg,#d97706,#ffd94d 55%,#fde68a)}
+body::before{background:radial-gradient(900px 520px at 8% -6%,rgba(255,217,77,.55),transparent 62%),radial-gradient(820px 560px at 98% 10%,rgba(255,233,168,.65),transparent 60%),linear-gradient(165deg,var(--bg),var(--bg))}
+html::before{content:"";position:fixed;top:-260px;left:-220px;width:820px;height:700px;background:#ffdf6b;border-radius:46% 54% 62% 38%/52% 44% 56% 48%;z-index:0;pointer-events:none;box-shadow:0 0 0 46px rgba(255,233,168,.55);animation:blobMorph 14s ease-in-out infinite}
+html::after{content:"";position:fixed;top:-300px;right:-260px;width:880px;height:640px;background:#fff;border-radius:38% 62% 44% 56%/58% 42% 58% 42%;z-index:0;pointer-events:none;opacity:.95;box-shadow:0 0 0 40px rgba(255,255,255,.45);animation:waveMorph 18s ease-in-out infinite}
+@keyframes blobMorph{0%,100%{border-radius:46% 54% 62% 38%/52% 44% 56% 48%;transform:translate(0,0) rotate(0) scale(1)}33%{border-radius:58% 42% 44% 56%/44% 58% 42% 56%;transform:translate(46px,30px) rotate(7deg) scale(1.06)}66%{border-radius:40% 60% 56% 44%/60% 40% 60% 40%;transform:translate(-24px,54px) rotate(-6deg) scale(.96)}}
+@keyframes waveMorph{0%,100%{border-radius:38% 62% 44% 56%/58% 42% 58% 42%;transform:translate(0,0) rotate(0) scale(1)}50%{border-radius:56% 44% 60% 40%/42% 58% 44% 56%;transform:translate(-52px,38px) rotate(-7deg) scale(1.07)}}
+main{position:relative;z-index:1}
+@media (max-width:640px){html::before{width:520px;height:460px;top:-200px;left:-190px}html::after{width:540px;height:420px;top:-210px;right:-200px}}
+@media (prefers-reduced-motion:reduce){html::before,html::after{animation:none}}
 </style>
 </head>
 <body>
