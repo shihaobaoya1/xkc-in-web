@@ -337,6 +337,30 @@ footer .foot-av:not([src]){visibility:hidden}
 
   <div class="posts" aria-label="文章列表">
 
+  <details class="post" id="tasks-v1-release-2026-12-17">
+    <summary>
+      <span class="title">一天之內：從 Fedora 打包到 Tasks v1.0.0 開源發布</span>
+      <span class="meta">2026-12-17</span>
+      <span class="summary">今天從早上在 Fedora 上裝開發環境，到下午打包成功、自己上傳 GitHub 發布 Tasks v1.0.0，再送出 F-Droid 上架申請，一天全部走完。</span>
+      <span class="toggle"><span class="more">展開閱讀</span><span class="less">收起</span><span class="chev" aria-hidden="true">▾</span></span>
+    </summary>
+    <div class="body">
+      <p>今天（12 月 17 日）早上，我在自己的 Fedora 筆電上裝好 Android 開發環境：JDK 17、Android 命令列工具、Gradle 和 VS Code，全部自己一步步來，沒有用 Android Studio。</p>
+      <p>下午把完整版 Tasks 打包成功，安裝到手機上測試。Tasks 是我做的開源、離線優先待辦 App：六大語言（繁體中文、简体中文、English、日本語、한국어、Español）、任務分類、優先級、子任務、重複、搜尋、統計，還能加入系統日曆並提前提醒，也有 AI 提問功能，資料只存手機本地，不用註冊。</p>
+      <figure>
+        <img src="images/tasks-main.svg" alt="Tasks App 主畫面截圖" loading="lazy" decoding="async">
+        <figcaption>Tasks 主畫面：任務、搜尋、篩選與新增任務。</figcaption>
+      </figure>
+      <p>接著我自己把原始碼上傳到 GitHub，發布了 Tasks v1.0.0，附上 APK。作者是 XIAO KE CHEN。</p>
+      <p>然後準備 F-Droid 上架：補了商店資料、設計奶油色橢圓 icon、傳了 7 張手機截圖，註冊 GitLab 後送出收錄申請 #5042。</p>
+      <p>沒多久 F-Droid 機器人掃描回報：儲存庫裡混進了 app/build 建置產物。我把 build 資料夾刪掉、建了 .gitignore，回覆請他們重新掃描。現在等 F-Droid 志工審核。</p>
+      <p>一天之內，從做 App、開源發布到申請上架，全部走完了。😄</p>
+      <p>下載：<a href="https://github.com/shihaobaoya1/xkc-tasks/releases/tag/v1.0.0" target="_blank" rel="noopener">Tasks v1.0.0（GitHub Release）</a></p>
+      <p>原始碼：<a href="https://github.com/shihaobaoya1/xkc-tasks" target="_blank" rel="noopener">github.com/shihaobaoya1/xkc-tasks</a></p>
+      <p>F-Droid 申請：<a href="https://gitlab.com/fdroid/rfp/-/work_items/5042" target="_blank" rel="noopener">gitlab.com/fdroid/rfp/-/work_items/5042</a></p>
+      <p>—— 小可辰，2026-12-17 17:45</p>
+    </div>
+  </details>
 
   <details class="post" id="nasa-roman-adopt-a-pixel-2026-12-16">
     <summary>
